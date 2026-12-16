@@ -17,6 +17,8 @@ pub struct SystemInfo {
     pub arch: Option<String>,
     /// True when this process runs under Rosetta.
     pub translated: bool,
+    /// IOPlatformExpertDevice "board-id" (Intel Macs; usually absent on Apple silicon).
+    pub board_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, Serialize)]

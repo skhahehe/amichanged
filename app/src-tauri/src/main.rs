@@ -7,5 +7,9 @@ fn main() {
         println!("{}", am_i_changed_lib::summary_text(&am_i_changed_lib::take_snapshot()));
         return;
     }
+    if std::env::args().any(|a| a == "--print-json") {
+        println!("{}", serde_json::to_string_pretty(&am_i_changed_lib::take_snapshot()).unwrap());
+        return;
+    }
     am_i_changed_lib::run()
 }

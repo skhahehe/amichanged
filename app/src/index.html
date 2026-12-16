@@ -1,10 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Am I Changed?</title></head>
-<body><!-- Stage 3 replaces this with the real UI. -->
-<pre id="out">Loading…</pre>
-<script>
-window.__TAURI__.core.invoke('get_snapshot')
-  .then(s => document.getElementById('out').textContent = JSON.stringify(s, null, 2))
-  .catch(e => document.getElementById('out').textContent = 'Error: ' + e);
-</script>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Am I Changed?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar" data-tauri-drag-region>
+    <span class="app-name" data-tauri-drag-region>Am I Changed?</span>
+    <nav class="actions" aria-label="Actions">
+      <button id="act-refresh" title="Read the battery, SSD and sensors again">Refresh</button>
+      <button id="act-copy" title="Copy a plain-text diagnostic summary">Copy Summary</button>
+      <button id="act-export" title="Save a JSON snapshot to Downloads">Export JSON</button>
+      <button id="act-print" title="Print, or save as PDF from the print panel">Print / PDF</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="verdict" class="verdict grey" aria-live="polite">
+      <div class="verdict-head">
+        <div class="verdict-dot" aria-hidden="true"></div>
+        <div>
+          <h1 id="verdict-headline">Reading this Mac…</h1>
+          <p id="verdict-sub" class="muted"></p>
+        </div>
+      </div>
+      <ul id="verdict-findings" class="findings"></ul>
+      <button id="verdict-more" class="link" hidden></button>
+    </section>
+
+    <section class="pills" aria-label="Summary">
+      <div class="pill"><span class="pill-label">Chemical health</span><span id="pill-health" class="pill-value">—</span><span id="pill-health-sub" class="pill-sub"></span></div>
+      <div class="pill"><span class="pill-label">Cycles</span><span id="pill-cycles" class="pill-value">—</span><span id="pill-cycles-sub" class="pill-sub"></span></div>
+      <div class="pill"><span class="pill-label">Battery made</span><span id="pill-made" class="pill-value">—</span><span id="pill-made-sub" class="pill-sub"></span></div>
+      <div class="pill"><span class="pill-label">Power &amp; temperature</span><span id="pill-power" class="pill-value">—</span><span id="pill-power-sub" class="pill-sub"></span></div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Details">
+      <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+      <button role="tab" id="tab-cells" aria-controls="panel-cells" aria-selected="false">Cells &amp; BMS</button>
+      <button role="tab" id="tab-ssd" aria-controls="panel-ssd" aria-selected="false">SSD</button>
+      <button role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false">Parts</button>
+      <button role="tab" id="tab-catalog" aria-controls="panel-catalog" aria-selected="false">Catalog</button>
+    </div>
+
+    <section role="tabpanel" id="panel-overview" data-title="Overview & hardware match" aria-labelledby="tab-overview" class="panel"></section>
+    <section role="tabpanel" id="panel-cells" data-title="Cells & BMS forensics" aria-labelledby="tab-cells" class="panel" hidden></section>
+    <section role="tabpanel" id="panel-ssd" data-title="SSD cross-check" aria-labelledby="tab-ssd" class="panel" hidden></section>
+    <section role="tabpanel" id="panel-parts" data-title="Parts & service part numbers" aria-labelledby="tab-parts" class="panel" hidden>
+      <div class="toolbar">
+        <label>Model <select id="parts-model"></select></label>
+        <input id="parts-filter" type="search" placeholder="Filter parts, part numbers…" aria-label="Filter parts">
+        <label><input id="parts-apple-only" type="checkbox"> Only parts with Apple part numbers</label>
+      </div>
+      <div id="parts-body"></div>
+    </section>
+    <section role="tabpanel" id="panel-catalog" data-title="Catalog" aria-labelledby="tab-catalog" class="panel" hidden>
+      <div class="toolbar">
+        <input id="catalog-search" type="search" placeholder="Search model, A-number, EMC, chip, Wh, battery part, OEM…" aria-label="Search the catalog">
+        <span id="catalog-count" class="muted"></span>
+      </div>
+      <div id="catalog-body"></div>
+    </section>
+
+    <footer id="footer" class="muted"></footer>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

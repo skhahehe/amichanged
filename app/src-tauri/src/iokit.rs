@@ -267,6 +267,14 @@ fn release_all(objs: Vec<io_object_t>) {
 
 // ---------- battery ----------
 
+/// Only "board-id" is copied out of IOPlatformExpertDevice (it also holds the Mac's serial, which we never keep).
+pub fn read_board_id() -> Option<String> {
+    let objs = services("IOPlatformExpertDevice");
+    let id = objs.first().and_then(|&o| properties(o)).and_then(|p| p.get("board-id").and_then(Cf::str));
+    release_all(objs);
+    id
+}
+
 pub fn read_battery() -> BatteryTelemetry {
     let mut props: Vec<(String, Cf)> = vec![];
     for class in ["AppleSmartBattery", "AppleSmartBatteryPack"] {
@@ -601,6 +609,9 @@ mod tests {
     #[test]
     fn live_registry_read() {
         eprintln!("smc battery temps: {:?}", read_smc_battery_temps());
+        if cfg!(target_arch = "x86_64") {
+            assert!(read_board_id().is_some_and(|b| b.starts_with("Mac-")));
+        }
         let b = read_battery();
         if b.source_class.is_some() {
             assert!(b.design_capacity.unwrap_or(0) > 1000, "{b:?}");

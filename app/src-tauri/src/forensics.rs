@@ -167,21 +167,21 @@ pub fn evaluate(i: &Inputs, d: &Derived) -> Verdict {
     match (&d.manufacture_date, model) {
         (Some(date), Some(m)) => {
             let ym = date.ym();
-            let how = if date.method == "sbs" { "the gauge" } else { "the pack serial (estimate)" };
+            let how = if date.method == "sbs" { "read from the gauge" } else { "estimated from the pack serial" };
             match m.disc_ym.filter(|&x| x != 999912) {
                 Some(disc) if ym > add_months(disc, 2) => {
                     r.replaced_by_date = true;
                     r.add("made_after_disc", Severity::Changed, format!(
-                        "Battery made {} (from {how}), after this model left production in {} — so it is not the factory pack.",
+                        "Battery made {} ({how}), after this model left production in {} — so it is not the factory pack.",
                         ym_text(ym), ym_text(disc)));
                 }
                 _ => {
                     if let Some(intro) = m.intro_ym.filter(|&x| ym < add_months(x, -12)) {
                         r.add("made_before_intro", Severity::Warning, format!(
-                            "Battery made {} (from {how}), over a year before this model launched in {}.", ym_text(ym), ym_text(intro)));
+                            "Battery made {} ({how}), over a year before this model launched in {}.", ym_text(ym), ym_text(intro)));
                     } else {
                         r.add("made_in_window", Severity::Ok, format!(
-                            "Battery made {} (from {how}), within this model's production period.", ym_text(ym)));
+                            "Battery made {} ({how}), within this model's production period.", ym_text(ym)));
                         r.add("service_caveat", Severity::Info,
                             "A genuine Apple battery fitted while this model was still on sale reads the same as the factory pack.".into());
                     }

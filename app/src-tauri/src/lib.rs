@@ -15,7 +15,8 @@ fn now_unix() -> i64 {
 }
 
 pub fn take_snapshot() -> Snapshot {
-    let system = sysctl_info::read();
+    let mut system = sysctl_info::read();
+    system.board_id = iokit::read_board_id();
     let mut battery = iokit::read_battery();
     if battery.source_class.is_some() {
         battery.smc_temps_c = iokit::read_smc_battery_temps();
@@ -102,21 +103,29 @@ pub fn summary_text(s: &Snapshot) -> String {
 
 #[tauri::command]
 fn get_snapshot() -> Snapshot {
+    #[cfg(debug_assertions)]
+    eprintln!("ipc: get_snapshot");
     take_snapshot()
 }
 
 #[tauri::command]
 fn diagnostic_summary() -> String {
+    #[cfg(debug_assertions)]
+    eprintln!("ipc: diagnostic_summary");
     summary_text(&take_snapshot())
 }
 
 #[tauri::command]
 fn catalog_rows(query: Option<String>) -> Vec<CatalogRow> {
+    #[cfg(debug_assertions)]
+    eprintln!("ipc: catalog_rows");
     db::search(query.as_deref().unwrap_or(""))
 }
 
 #[tauri::command]
 fn get_model(hw_model: String) -> Option<Model> {
+    #[cfg(debug_assertions)]
+    eprintln!("ipc: get_model");
     db::find(&hw_model).cloned()
 }
 
@@ -129,6 +138,8 @@ fn catalog_info() -> (std::collections::BTreeMap<String, String>, std::collectio
 /// Writes the snapshot JSON into ~/Downloads and returns the path.
 #[tauri::command]
 fn export_snapshot() -> Result<String, String> {
+    #[cfg(debug_assertions)]
+    eprintln!("ipc: export_snapshot");
     let s = take_snapshot();
     let home = std::env::var("HOME").map_err(|e| e.to_string())?;
     let hw = s.system.hw_model.clone().unwrap_or_else(|| "Mac".into()).replace(',', "_");
@@ -136,6 +147,14 @@ fn export_snapshot() -> Result<String, String> {
     let json = serde_json::to_string_pretty(&s).map_err(|e| e.to_string())?;
     std::fs::write(&path, json).map_err(|e| format!("Couldn't write {}: {e}", path.display()))?;
     Ok(path.display().to_string())
+}
+
+/// Native print panel (WKWebView ignores window.print()); "Save as PDF" lives there.
+#[tauri::command]
+fn print_report(window: tauri::WebviewWindow) -> Result<(), String> {
+    #[cfg(debug_assertions)]
+    eprintln!("ipc: print_report");
+    window.print().map_err(|e| e.to_string())
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -147,7 +166,8 @@ pub fn run() {
             catalog_rows,
             get_model,
             catalog_info,
-            export_snapshot
+            export_snapshot,
+            print_report
         ])
         .run(tauri::generate_context!())
         .expect("error while running Am I Changed?");

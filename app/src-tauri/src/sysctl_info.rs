@@ -52,6 +52,7 @@ pub fn read() -> SystemInfo {
         os_build: string("kern.osversion"),
         arch: Some(arch.to_string()),
         translated,
+        board_id: None,
     }
 }
 

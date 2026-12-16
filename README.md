@@ -3,7 +3,7 @@
 Two parts:
 
 - **`pipeline/`**: builds an evidence-backed MacBook hardware, parts and battery database (`pipeline/dist/mac_hardware.db` + `.json`).
-- **`app/`**: an offline macOS app that embeds that JSON and checks whether a Mac's battery is original. Rust readers and verdict engine are built (Stage 2); the real UI (Stage 3) and DMG packaging (Stage 4) are not.
+- **`app/`**: an offline macOS app that embeds that JSON and checks whether a Mac's battery is original. Rust readers, verdict engine (Stage 2) and UI (Stage 3) are built; DMG packaging (Stage 4) is not.
 
 ## Pipeline
 
@@ -62,10 +62,12 @@ sqlite3 pipeline/dist/mac_hardware.db "SELECT field, value, source, ref, chosen 
 ## App (`app/src-tauri/`)
 
 ```bash
-cd app/src-tauri
+cd app && npm install && npm run build                 # UI: src/*.ts -> dist/ (TypeScript is the only npm dependency)
+cd src-tauri
 cargo test                                            # 31 tests, incl. live reads on this Mac
-cargo run                                             # window (placeholder page until Stage 3)
+cargo run                                             # the app window (debug builds log each IPC call)
 cargo run -- --print-summary                          # headless: readers + verdict as text
+cargo run -- --print-json                             # headless: full snapshot JSON
 ```
 
 Pinned to Rust 1.88 (`rust-version` in Cargo.toml; the lockfile was resolved with
