@@ -1,0 +1,167 @@
+//! Tauri commands. Everything runs locally; the only file written is an export into ~/Downloads.
+
+pub mod db;
+pub mod decoder;
+pub mod forensics;
+pub mod iokit;
+pub mod models;
+pub mod sysctl_info;
+
+use models::*;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+fn now_unix() -> i64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0)
+}
+
+pub fn take_snapshot() -> Snapshot {
+    let system = sysctl_info::read();
+    let mut battery = iokit::read_battery();
+    if battery.source_class.is_some() {
+        battery.smc_temps_c = iokit::read_smc_battery_temps();
+    }
+    let ssd = iokit::read_ssd();
+    let model = system.hw_model.as_deref().and_then(db::find);
+    let cat = db::catalog();
+    let inputs = forensics::Inputs {
+        system: &system,
+        battery: &battery,
+        ssd: &ssd,
+        model,
+        oem_codes: &cat.oem_codes,
+        today: now_unix().div_euclid(86_400),
+    };
+    let derived = forensics::derive(&inputs);
+    let verdict = forensics::evaluate(&inputs, &derived);
+    Snapshot {
+        taken_at_unix: now_unix(),
+        app_version: env!("CARGO_PKG_VERSION"),
+        catalog_built_at: cat.build_info.get("built_at").cloned(),
+        model: model.cloned(),
+        system,
+        battery,
+        ssd,
+        derived,
+        verdict,
+    }
+}
+
+/// Plain-text summary for "Copy Diagnostic Summary".
+pub fn summary_text(s: &Snapshot) -> String {
+    let opt = |v: Option<String>| v.unwrap_or_else(|| "—".into());
+    let d = &s.derived;
+    let mut out = vec![
+        format!("Am I Changed? {} — {}", s.app_version, s.verdict.headline),
+        format!(
+            "Mac: {} ({})",
+            opt(s.model.as_ref().map(|m| m.marketing_name.clone())),
+            opt(s.system.hw_model.clone())
+        ),
+        format!("macOS {} · {}", opt(s.system.os_version.clone()), opt(s.system.cpu_brand.clone())),
+        format!(
+            "Battery: {} {} · serial prefix {} · gauge {}",
+            opt(s.battery.manufacturer.clone()),
+            opt(s.battery.design_capacity.map(|v| format!("{v} mAh design"))),
+            opt(s.battery.serial.as_ref().map(|v| v.chars().take(3).collect())),
+            opt(s.battery.device_name.clone()),
+        ),
+        format!(
+            "Health: macOS {} · raw {} · cycles {}",
+            opt(d.os_health_pct.map(|v| format!("{v:.1}%"))),
+            opt(d.raw_health_pct.map(|v| format!("{v:.1}%"))),
+            opt(s.battery.cycle_count.map(|v| v.to_string())),
+        ),
+        format!(
+            "Temperature: {} · SMC sensors {}",
+            opt(d.temperature_c.map(|t| format!(
+                "{t:.1} °C ({}, {})",
+                d.temperature_unit.unwrap_or("?"),
+                if d.temperature_unit_calibrated { "unit matched to SMC" } else { "unit assumed" }
+            ))),
+            if s.battery.smc_temps_c.is_empty() { "unavailable".into() } else { format!("{:.1?} °C", s.battery.smc_temps_c) },
+        ),
+        format!(
+            "Made: {}",
+            opt(d.manufacture_date.as_ref().map(|m| format!("{}-{:02} ({})", m.year, m.month, m.method)))
+        ),
+        format!(
+            "SSD: {} · {}",
+            opt(s.ssd.model.clone()),
+            opt(s.ssd.smart.as_ref().map(|m| format!(
+                "{} h on, {:.1} TB written, {}% used",
+                m.power_on_hours,
+                m.tb_written(),
+                m.percentage_used
+            ))),
+        ),
+        String::new(),
+    ];
+    out.extend(s.verdict.findings.iter().map(|f| format!("[{:?}] {}", f.severity, f.text)));
+    out.join("\n")
+}
+
+#[tauri::command]
+fn get_snapshot() -> Snapshot {
+    take_snapshot()
+}
+
+#[tauri::command]
+fn diagnostic_summary() -> String {
+    summary_text(&take_snapshot())
+}
+
+#[tauri::command]
+fn catalog_rows(query: Option<String>) -> Vec<CatalogRow> {
+    db::search(query.as_deref().unwrap_or(""))
+}
+
+#[tauri::command]
+fn get_model(hw_model: String) -> Option<Model> {
+    db::find(&hw_model).cloned()
+}
+
+#[tauri::command]
+fn catalog_info() -> (std::collections::BTreeMap<String, String>, std::collections::BTreeMap<String, String>) {
+    let c = db::catalog();
+    (c.build_info.clone(), c.oem_codes.clone())
+}
+
+/// Writes the snapshot JSON into ~/Downloads and returns the path.
+#[tauri::command]
+fn export_snapshot() -> Result<String, String> {
+    let s = take_snapshot();
+    let home = std::env::var("HOME").map_err(|e| e.to_string())?;
+    let hw = s.system.hw_model.clone().unwrap_or_else(|| "Mac".into()).replace(',', "_");
+    let path = std::path::Path::new(&home).join("Downloads").join(format!("AmIChanged-{hw}-{}.json", s.taken_at_unix));
+    let json = serde_json::to_string_pretty(&s).map_err(|e| e.to_string())?;
+    std::fs::write(&path, json).map_err(|e| format!("Couldn't write {}: {e}", path.display()))?;
+    Ok(path.display().to_string())
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![
+            get_snapshot,
+            diagnostic_summary,
+            catalog_rows,
+            get_model,
+            catalog_info,
+            export_snapshot
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running Am I Changed?");
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn live_snapshot_on_this_mac() {
+        let s = super::take_snapshot();
+        let text = super::summary_text(&s);
+        eprintln!("{text}");
+        assert!(s.system.hw_model.is_some());
+        assert!(s.ssd.smart.is_some(), "SMART: {:?}", s.ssd.smart_error);
+        assert!(serde_json::to_string(&s).is_ok());
+    }
+}

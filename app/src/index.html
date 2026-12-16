@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Am I Changed?</title></head>
+<body><!-- Stage 3 replaces this with the real UI. -->
+<pre id="out">Loading…</pre>
+<script>
+window.__TAURI__.core.invoke('get_snapshot')
+  .then(s => document.getElementById('out').textContent = JSON.stringify(s, null, 2))
+  .catch(e => document.getElementById('out').textContent = 'Error: ' + e);
+</script>
+</body></html>

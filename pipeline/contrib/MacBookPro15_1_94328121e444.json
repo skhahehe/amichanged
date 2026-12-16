@@ -1,0 +1,59 @@
+{
+ "arch": "x86_64",
+ "battery_data": {
+  "CellVoltage": [
+   4171,
+   4170,
+   4172
+  ],
+  "ChemID": 5940,
+  "CycleCount": 509,
+  "DOD0": [
+   5622,
+   5584,
+   5622
+  ],
+  "DesignCapacity": 7336,
+  "FccComp1": 5870,
+  "FccComp2": 5565,
+  "ManufactureDate": 62887786721843,
+  "Qmax": [
+   6806,
+   6839,
+   6818
+  ],
+  "StateOfCharge": 98,
+  "Voltage": 12511
+ },
+ "battery_history": "unknown",
+ "collected_at": "2026-12-15T17:59:10+00:00",
+ "hw_model": "MacBookPro15,1",
+ "lifetime": {
+  "AverageTemperature": 1,
+  "TotalOperatingTime": 46027,
+  "UpdateTime": 1797357511
+ },
+ "os": "15.8.3",
+ "schema": 1,
+ "serial_len": 17,
+ "serial_prefix": "F5D",
+ "top": {
+  "Amperage": -17,
+  "AppleRawCurrentCapacity": 5402,
+  "AppleRawMaxCapacity": 5565,
+  "CurrentCapacity": 5402,
+  "CycleCount": 509,
+  "DesignCapacity": 7336,
+  "DesignCycleCount9C": 1000,
+  "DeviceName": "bq20z451",
+  "ExternalConnected": true,
+  "FirmwareSerialNumber": 9009,
+  "InstantAmperage": 0,
+  "IsCharging": false,
+  "Manufacturer": "DSY",
+  "MaxCapacity": 5565,
+  "PermanentFailureStatus": 0,
+  "Temperature": 3031,
+  "Voltage": 12513
+ }
+}

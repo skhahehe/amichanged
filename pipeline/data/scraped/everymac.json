@@ -1,0 +1,11 @@
+{
+ "errors": [
+  "https://everymac.com/systems/apple/macbook_pro/index-macbookpro.html: HTTP Error 403: Forbidden",
+  "https://everymac.com/systems/apple/macbook-air/index-macbookair.html: HTTP Error 403: Forbidden",
+  "https://everymac.com/systems/apple/macbook/index-macbook.html: HTTP Error 403: Forbidden"
+ ],
+ "manual_pages": 0,
+ "models": [],
+ "retrieved_at": "2026-12-15T17:59:42+00:00",
+ "source": "everymac.com"
+}

@@ -1,0 +1,2 @@
+# Scrapers use only the Python standard library (urllib, html, sqlite3, plistlib).
+pytest>=8.0

@@ -1,0 +1,18 @@
+{
+ "_readme": "Hand-curated facts only. Every override MUST carry a 'ref' (URL, document, or 'measured on <hw_model> by <who>'). Values here outrank every scraper, so do not add anything you cannot point to. Bulk data lives in data/scraped/*.json (committed), which is what makes offline builds work.",
+ "oem_codes": {
+  "_note": "AppleSmartBattery 'Manufacturer' codes -> cell/pack maker. Commonly reported names, not confirmed by an Apple document.",
+  "ATL": "Amperex Technology Limited",
+  "DP": "Dynapack International",
+  "DSY": "Desay Battery",
+  "LGC": "LG Chem",
+  "SDI": "Samsung SDI",
+  "SMP": "Simplo Technology",
+  "SNY": "Sony",
+  "SWD": "Sunwoda Electronic"
+ },
+ "overrides": {
+  "_format": "{ \"<hw_model>\": { \"<table>.<field>\": { \"value\": ..., \"ref\": \"...\" } } }  e.g. \"batteries.nominal_v\"",
+  "models": {}
+ }
+}

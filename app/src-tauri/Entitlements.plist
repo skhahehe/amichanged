@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Sandbox on, and no com.apple.security.network.client / network.server:
+	     the OS itself refuses any network connection from this app. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Export JSON snapshot / report into ~/Downloads. -->
+	<key>com.apple.security.files.downloads.read-write</key>
+	<true/>
+	<!-- NVMe SMART is read through the system NVMeSMARTLib plug-in's user client. -->
+	<key>com.apple.security.temporary-exception.iokit-user-client-class</key>
+	<array>
+		<string>AppleNVMeSMARTUserClient</string>
+		<string>AppleSMCClient</string>
+	</array>
+</dict>
+</plist>

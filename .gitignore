@@ -1,0 +1,10 @@
+# Raw HTTP responses are large (iFixit pages are ~1 MB each); parsed extracts in pipeline/data/scraped/ are committed instead.
+pipeline/raw_cache/
+__pycache__/
+.pytest_cache/
+.DS_Store
+app/node_modules/
+app/dist/
+app/src-tauri/target/
+pipeline/.venv/
+app/src-tauri/gen/

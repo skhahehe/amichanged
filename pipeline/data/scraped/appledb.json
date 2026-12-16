@@ -1,0 +1,3410 @@
+{
+ "releases": [
+  {
+   "a_numbers": [
+    "A1181"
+   ],
+   "announced": "2006-05-16",
+   "arch": "x86",
+   "board_config": null,
+   "board_id": "Mac-F4208CC8",
+   "colors": [
+    "Black",
+    "White"
+   ],
+   "discontinued": [
+    "2006-11-08"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook1,1"
+   ],
+   "key": "MacBook1,1",
+   "marketing_name": "MacBook (13-inch, Mid 2006)",
+   "released": [
+    "2006-05-16"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1534"
+   ],
+   "announced": "2017-06-05",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-EE2EBD4B90B839A8",
+   "colors": [
+    "Gold",
+    "Silver",
+    "Space Gray",
+    "Gold",
+    "Rose Gold"
+   ],
+   "discontinued": [
+    "2018-10-30",
+    "2019-07-09"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook10,1"
+   ],
+   "key": "MacBook10,1",
+   "marketing_name": "MacBook (Retina, 12-inch, 2017)",
+   "released": [
+    "2017-06-07",
+    "2018-11-07"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1181"
+   ],
+   "announced": "2006-11-08",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F4208CA9",
+   "colors": [
+    "Black",
+    "White"
+   ],
+   "discontinued": [
+    "2007-05-15"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook2,1"
+   ],
+   "key": "MacBook2,1-2006",
+   "marketing_name": "MacBook (13-inch, Late 2006)",
+   "released": [
+    "2006-11-08"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1181"
+   ],
+   "announced": "2007-05-15",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F4208CAA",
+   "colors": [
+    "Black",
+    "White"
+   ],
+   "discontinued": [
+    "2007-11-01"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook2,1"
+   ],
+   "key": "MacBook2,1-2007",
+   "marketing_name": "MacBook (13-inch, Mid 2007)",
+   "released": [
+    "2007-05-15"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1181"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22788C8",
+   "colors": [
+    "Black",
+    "White"
+   ],
+   "discontinued": [
+    "2008-02-26"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook3,1"
+   ],
+   "key": "MacBook3,1",
+   "marketing_name": "MacBook (13-inch, Late 2007)",
+   "released": [
+    "2007-11-01"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1181"
+   ],
+   "announced": "2008-02-26",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22788A9",
+   "colors": [
+    "Black",
+    "White"
+   ],
+   "discontinued": [
+    "2008-10-14"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook4,1"
+   ],
+   "key": "MacBook4,1-Early-2008",
+   "marketing_name": "MacBook (13-inch, Early 2008)",
+   "released": [
+    "2008-02-26"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1181"
+   ],
+   "announced": "2008-10-14",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22788A9",
+   "colors": [
+    "White"
+   ],
+   "discontinued": [
+    "2009-01-20"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook4,1"
+   ],
+   "key": "MacBook4,1-Late-2008",
+   "marketing_name": "MacBook (13-inch, Late 2008)",
+   "released": [
+    "2008-10-14"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1278"
+   ],
+   "announced": "2008-10-14",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42D89A9",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2009-06-08"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook5,1"
+   ],
+   "key": "MacBook5,1",
+   "marketing_name": "MacBook (13-inch, Aluminum, Late 2008)",
+   "released": [
+    "2008-10-14"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1181"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22788AA",
+   "colors": [
+    "White"
+   ],
+   "discontinued": [
+    "2009-05-27"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook5,2"
+   ],
+   "key": "MacBook5,2-Early-2009",
+   "marketing_name": "MacBook (13-inch, Early 2009)",
+   "released": [
+    "2009-01-20"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1181"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22788AA",
+   "colors": [
+    "White"
+   ],
+   "discontinued": [
+    "2009-10-20"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook5,2"
+   ],
+   "key": "MacBook5,2-Mid-2009",
+   "marketing_name": "MacBook (13-inch, Mid 2009)",
+   "released": [
+    "2009-05-27"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1342"
+   ],
+   "announced": "2009-10-20",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22C8AC8",
+   "colors": [
+    "White"
+   ],
+   "discontinued": [
+    "2010-05-18"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook6,1"
+   ],
+   "key": "MacBook6,1",
+   "marketing_name": "MacBook (13-inch, Late 2009)",
+   "released": [
+    "2009-10-20"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1342"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22C89C8",
+   "colors": [
+    "White"
+   ],
+   "discontinued": [
+    "2011-07-20"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook7,1"
+   ],
+   "key": "MacBook7,1",
+   "marketing_name": "MacBook (13-inch, Mid 2010)",
+   "released": [
+    "2010-05-18"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1534"
+   ],
+   "announced": "2015-03-09",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-BE0E8AC46FE800CC",
+   "colors": [
+    "Gold",
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2016-04-19"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook8,1"
+   ],
+   "key": "MacBook8,1",
+   "marketing_name": "MacBook (Retina, 12-inch, Early 2015)",
+   "released": [
+    "2015-04-10"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1534"
+   ],
+   "announced": "2016-04-19",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-9AE82516C7C6B903",
+   "colors": [
+    "Gold",
+    "Rose Gold",
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2017-06-05"
+   ],
+   "family": "MacBook",
+   "hw_models": [
+    "MacBook9,1"
+   ],
+   "key": "MacBook9,1",
+   "marketing_name": "MacBook (Retina, 12-inch, Early 2016)",
+   "released": [
+    "2016-04-20"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2941"
+   ],
+   "announced": "2023-06-05",
+   "arch": "arm64e",
+   "board_config": "J415AP",
+   "board_id": null,
+   "colors": [
+    "Midnight",
+    "Silver",
+    "Space Gray",
+    "Starlight"
+   ],
+   "discontinued": [
+    "2024-03-04"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "Mac14,15"
+   ],
+   "key": "Mac14,15",
+   "marketing_name": "MacBook Air (15-inch, M2, 2023)",
+   "released": [
+    "2023-06-13"
+   ],
+   "soc": "M2"
+  },
+  {
+   "a_numbers": [
+    "A2681"
+   ],
+   "announced": "2022-06-06",
+   "arch": "arm64e",
+   "board_config": "J413AP",
+   "board_id": null,
+   "colors": [
+    "Midnight",
+    "Silver",
+    "Space Gray",
+    "Starlight"
+   ],
+   "discontinued": [
+    "2025-03-05"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "Mac14,2"
+   ],
+   "key": "Mac14,2",
+   "marketing_name": "MacBook Air (M2, 2022)",
+   "released": [
+    "2022-07-15"
+   ],
+   "soc": "M2"
+  },
+  {
+   "a_numbers": [
+    "A3113"
+   ],
+   "announced": "2024-03-04",
+   "arch": "arm64e",
+   "board_config": "J613AP",
+   "board_id": null,
+   "colors": [
+    "Midnight",
+    "Silver",
+    "Space Gray",
+    "Starlight"
+   ],
+   "discontinued": [
+    "2025-03-05"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "Mac15,12"
+   ],
+   "key": "Mac15,12",
+   "marketing_name": "MacBook Air (13-inch, M3, 2024)",
+   "released": [
+    "2024-03-08"
+   ],
+   "soc": "M3"
+  },
+  {
+   "a_numbers": [
+    "A3114"
+   ],
+   "announced": "2024-03-04",
+   "arch": "arm64e",
+   "board_config": "J615AP",
+   "board_id": null,
+   "colors": [
+    "Midnight",
+    "Silver",
+    "Space Gray",
+    "Starlight"
+   ],
+   "discontinued": [
+    "2025-03-05"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "Mac15,13"
+   ],
+   "key": "Mac15,13",
+   "marketing_name": "MacBook Air (15-inch, M3, 2024)",
+   "released": [
+    "2024-03-08"
+   ],
+   "soc": "M3"
+  },
+  {
+   "a_numbers": [
+    "A3240"
+   ],
+   "announced": "2025-03-05",
+   "arch": "arm64e",
+   "board_config": "J713AP",
+   "board_id": null,
+   "colors": [
+    "Midnight",
+    "Silver",
+    "Sky Blue",
+    "Starlight"
+   ],
+   "discontinued": [
+    "2026-03-03"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "Mac16,12"
+   ],
+   "key": "Mac16,12",
+   "marketing_name": "MacBook Air (13-inch, M4, 2025)",
+   "released": [
+    "2025-03-12"
+   ],
+   "soc": "M4"
+  },
+  {
+   "a_numbers": [
+    "A3241"
+   ],
+   "announced": "2025-03-05",
+   "arch": "arm64e",
+   "board_config": "J715AP",
+   "board_id": null,
+   "colors": [
+    "Midnight",
+    "Silver",
+    "Sky Blue",
+    "Starlight"
+   ],
+   "discontinued": [
+    "2026-03-03"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "Mac16,13"
+   ],
+   "key": "Mac16,13",
+   "marketing_name": "MacBook Air (15-inch, M4, 2025)",
+   "released": [
+    "2025-03-12"
+   ],
+   "soc": "M4"
+  },
+  {
+   "a_numbers": [
+    "A3449"
+   ],
+   "announced": "2026-03-03",
+   "arch": "arm64e",
+   "board_config": "J813AP",
+   "board_id": null,
+   "colors": [
+    "Midnight",
+    "Silver",
+    "Sky Blue",
+    "Starlight"
+   ],
+   "discontinued": [],
+   "family": "MacBook Air",
+   "hw_models": [
+    "Mac17,3"
+   ],
+   "key": "Mac17,3",
+   "marketing_name": "MacBook Air (13-inch, M5)",
+   "released": [
+    "2026-03-11"
+   ],
+   "soc": "M5"
+  },
+  {
+   "a_numbers": [
+    "A3448"
+   ],
+   "announced": "2026-03-03",
+   "arch": "arm64e",
+   "board_config": "J815AP",
+   "board_id": null,
+   "colors": [
+    "Midnight",
+    "Silver",
+    "Sky Blue",
+    "Starlight"
+   ],
+   "discontinued": [],
+   "family": "MacBook Air",
+   "hw_models": [
+    "Mac17,4"
+   ],
+   "key": "Mac17,4",
+   "marketing_name": "MacBook Air (15-inch, M5)",
+   "released": [
+    "2026-03-11"
+   ],
+   "soc": "M5"
+  },
+  {
+   "a_numbers": [
+    "A1237"
+   ],
+   "announced": "2008-01-15",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42C8CC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2008-10-14"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir1,1"
+   ],
+   "key": "MacBookAir1,1",
+   "marketing_name": "MacBook Air (Early 2008)",
+   "released": [
+    "2008-01-30"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2337"
+   ],
+   "announced": "2020-11-10",
+   "arch": "arm64e",
+   "board_config": "J313AP",
+   "board_id": null,
+   "colors": [
+    "Gold",
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2024-03-04"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir10,1"
+   ],
+   "key": "MacBookAir10,1",
+   "marketing_name": "MacBook Air (M1, 2020)",
+   "released": [
+    "2020-11-17"
+   ],
+   "soc": "M1"
+  },
+  {
+   "a_numbers": [
+    "A1304"
+   ],
+   "announced": "2008-10-14",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42D88C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2009-06-08"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir2,1"
+   ],
+   "key": "MacBookAir2,1-2008",
+   "marketing_name": "MacBook Air (Late 2008)",
+   "released": [
+    "2008-10-31"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1304"
+   ],
+   "announced": "2009-06-08",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42D88C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2010-10-20"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir2,1"
+   ],
+   "key": "MacBookAir2,1-2009",
+   "marketing_name": "MacBook Air (Mid 2009)",
+   "released": [
+    "2009-06-08"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1370"
+   ],
+   "announced": "2010-10-20",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-942452F5819B1C1B",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2011-07-20"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir3,1"
+   ],
+   "key": "MacBookAir3,1",
+   "marketing_name": "MacBook Air (11-inch, Late 2010)",
+   "released": [
+    "2010-10-20"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1369"
+   ],
+   "announced": "2010-10-20",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-942C5DF58193131B",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2011-07-20"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir3,2"
+   ],
+   "key": "MacBookAir3,2",
+   "marketing_name": "MacBook Air (13-inch, Late 2010)",
+   "released": [
+    "2010-10-20"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1370"
+   ],
+   "announced": "2011-07-20",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-C08A6BB70A942AC2",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2012-06-11"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir4,1"
+   ],
+   "key": "MacBookAir4,1",
+   "marketing_name": "MacBook Air (11-inch, Mid 2011)",
+   "released": [
+    "2011-07-21"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1369"
+   ],
+   "announced": "2011-07-20",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-742912EFDBEE19B3",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2012-06-11"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir4,2"
+   ],
+   "key": "MacBookAir4,2",
+   "marketing_name": "MacBook Air (13-inch, Mid 2011)",
+   "released": [
+    "2011-07-21",
+    "2012-02-10"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1465"
+   ],
+   "announced": "2012-06-11",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-66F35F19FE2A0D05",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2013-06-10"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir5,1"
+   ],
+   "key": "MacBookAir5,1",
+   "marketing_name": "MacBook Air (11-inch, Mid 2012)",
+   "released": [
+    "2012-06-11"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1466"
+   ],
+   "announced": "2012-06-11",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-2E6FAB96566FE58C",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2013-06-10"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir5,2"
+   ],
+   "key": "MacBookAir5,2",
+   "marketing_name": "MacBook Air (13-inch, Mid 2012)",
+   "released": [
+    "2012-06-11",
+    "2012-09-12"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1465"
+   ],
+   "announced": "2013-06-10",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-35C1E88140C3E6CF",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2014-04-29"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir6,1"
+   ],
+   "key": "MacBookAir6,1-2013",
+   "marketing_name": "MacBook Air (11-inch, Mid 2013)",
+   "released": [
+    "2013-06-10"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1465"
+   ],
+   "announced": "2014-04-29",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-35C1E88140C3E6CF",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2015-03-09"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir6,1"
+   ],
+   "key": "MacBookAir6,1-2014",
+   "marketing_name": "MacBook Air (11-inch, Early 2014)",
+   "released": [
+    "2014-04-29"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1466"
+   ],
+   "announced": "2013-06-10",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-7DF21CB3ED6977E5",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2014-04-29"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir6,2"
+   ],
+   "key": "MacBookAir6,2-2013",
+   "marketing_name": "MacBook Air (13-inch, Mid 2013)",
+   "released": [
+    "2013-06-10"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1466"
+   ],
+   "announced": "2014-04-29",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-7DF21CB3ED6977E5",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2015-03-09"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir6,2"
+   ],
+   "key": "MacBookAir6,2-2014",
+   "marketing_name": "MacBook Air (13-inch, Early 2014)",
+   "released": [
+    "2014-04-29"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1465"
+   ],
+   "announced": "2015-03-09",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-9F18E312C5C2BF0B",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2016-10-27"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir7,1"
+   ],
+   "key": "MacBookAir7,1",
+   "marketing_name": "MacBook Air (11-inch, Early 2015)",
+   "released": [
+    "2015-03-09"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1466"
+   ],
+   "announced": "2015-03-09",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-937CB26E2E02BB01",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2017-06-05"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir7,2"
+   ],
+   "key": "MacBookAir7,2-2015",
+   "marketing_name": "MacBook Air (13-inch, Early 2015)",
+   "released": [
+    "2015-03-09"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1466"
+   ],
+   "announced": "2017-06-05",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-937CB26E2E02BB01",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2019-07-09"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir7,2"
+   ],
+   "key": "MacBookAir7,2-2017",
+   "marketing_name": "MacBook Air (13-inch, 2017)",
+   "released": [
+    "2017-06-07"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1932"
+   ],
+   "announced": "2018-10-30",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-827FAC58A8FDFA22",
+   "colors": [
+    "Gold",
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2019-07-09"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir8,1"
+   ],
+   "key": "MacBookAir8,1",
+   "marketing_name": "MacBook Air (Retina, 13-inch, 2018)",
+   "released": [
+    "2018-11-07"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1932"
+   ],
+   "announced": "2019-07-09",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-226CB3C6A851A671",
+   "colors": [
+    "Gold",
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2020-03-18"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir8,2"
+   ],
+   "key": "MacBookAir8,2",
+   "marketing_name": "MacBook Air (Retina, 13-inch, 2019)",
+   "released": [
+    "2019-07-09"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2179"
+   ],
+   "announced": "2020-03-18",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-0CFF9C7C2B63DF8D",
+   "colors": [
+    "Gold",
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2020-11-10"
+   ],
+   "family": "MacBook Air",
+   "hw_models": [
+    "MacBookAir9,1"
+   ],
+   "key": "MacBookAir9,1",
+   "marketing_name": "MacBook Air (Retina, 13-inch, 2020)",
+   "released": [
+    "2020-03-25"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A3404"
+   ],
+   "announced": "2026-03-04",
+   "arch": "arm64e",
+   "board_config": "J700AP",
+   "board_id": null,
+   "colors": [
+    "Blush",
+    "Citrus",
+    "Indigo",
+    "Silver"
+   ],
+   "discontinued": [],
+   "family": "MacBook Neo",
+   "hw_models": [
+    "Mac17,5"
+   ],
+   "key": "Mac17,5",
+   "marketing_name": "MacBook Neo",
+   "released": [
+    "2026-03-11"
+   ],
+   "soc": "A18 Pro"
+  },
+  {
+   "a_numbers": [
+    "A2780"
+   ],
+   "announced": "2023-01-17",
+   "arch": "arm64e",
+   "board_config": "J416sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac14,10"
+   ],
+   "key": "Mac14,10",
+   "marketing_name": "MacBook Pro (16-inch, M2 Pro, 2023)",
+   "released": [
+    "2023-01-24"
+   ],
+   "soc": "M2 Pro"
+  },
+  {
+   "a_numbers": [
+    "A2779"
+   ],
+   "announced": "2023-01-17",
+   "arch": "arm64e",
+   "board_config": "J414cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac14,5"
+   ],
+   "key": "Mac14,5",
+   "marketing_name": "MacBook Pro (14-inch, M2 Max, 2023)",
+   "released": [
+    "2023-01-24"
+   ],
+   "soc": "M2 Max"
+  },
+  {
+   "a_numbers": [
+    "A2780"
+   ],
+   "announced": "2023-01-17",
+   "arch": "arm64e",
+   "board_config": "J416cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac14,6"
+   ],
+   "key": "Mac14,6",
+   "marketing_name": "MacBook Pro (16-inch, M2 Max, 2023)",
+   "released": [
+    "2023-01-24"
+   ],
+   "soc": "M2 Max"
+  },
+  {
+   "a_numbers": [
+    "A2338"
+   ],
+   "announced": "2022-06-06",
+   "arch": "arm64e",
+   "board_config": "J493AP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac14,7"
+   ],
+   "key": "Mac14,7",
+   "marketing_name": "MacBook Pro (13-inch, M2, 2022)",
+   "released": [
+    "2022-06-24"
+   ],
+   "soc": "M2"
+  },
+  {
+   "a_numbers": [
+    "A2779"
+   ],
+   "announced": "2023-01-17",
+   "arch": "arm64e",
+   "board_config": "J414sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac14,9"
+   ],
+   "key": "Mac14,9",
+   "marketing_name": "MacBook Pro (14-inch, M2 Pro, 2023)",
+   "released": [
+    "2023-01-24"
+   ],
+   "soc": "M2 Pro"
+  },
+  {
+   "a_numbers": [
+    "A2992"
+   ],
+   "announced": "2023-10-30",
+   "arch": "arm64e",
+   "board_config": "J514mAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2024-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac15,10"
+   ],
+   "key": "Mac15,10",
+   "marketing_name": "MacBook Pro (14-inch, 14-core M3 Max, Nov 2023)",
+   "released": [
+    "2023-11-09"
+   ],
+   "soc": "M3 Max"
+  },
+  {
+   "a_numbers": [
+    "A2991"
+   ],
+   "announced": "2023-10-30",
+   "arch": "arm64e",
+   "board_config": "J516mAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2024-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac15,11"
+   ],
+   "key": "Mac15,11",
+   "marketing_name": "MacBook Pro (16-inch, 14-core M3 Max, Nov 2023)",
+   "released": [
+    "2023-11-09"
+   ],
+   "soc": "M3 Max"
+  },
+  {
+   "a_numbers": [
+    "A2918"
+   ],
+   "announced": "2023-10-30",
+   "arch": "arm64e",
+   "board_config": "J504AP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2024-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac15,3"
+   ],
+   "key": "Mac15,3",
+   "marketing_name": "MacBook Pro (14-inch, M3, Nov 2023)",
+   "released": [
+    "2023-11-07"
+   ],
+   "soc": "M3"
+  },
+  {
+   "a_numbers": [
+    "A2992"
+   ],
+   "announced": "2023-10-30",
+   "arch": "arm64e",
+   "board_config": "J514sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2024-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac15,6"
+   ],
+   "key": "Mac15,6",
+   "marketing_name": "MacBook Pro (14-inch, M3 Pro, Nov 2023)",
+   "released": [
+    "2023-11-07"
+   ],
+   "soc": "M3 Pro"
+  },
+  {
+   "a_numbers": [
+    "A2991"
+   ],
+   "announced": "2023-10-30",
+   "arch": "arm64e",
+   "board_config": "J516sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2024-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac15,7"
+   ],
+   "key": "Mac15,7",
+   "marketing_name": "MacBook Pro (16-inch, M3 Pro, Nov 2023)",
+   "released": [
+    "2023-11-07"
+   ],
+   "soc": "M3 Pro"
+  },
+  {
+   "a_numbers": [
+    "A2992"
+   ],
+   "announced": "2023-10-30",
+   "arch": "arm64e",
+   "board_config": "J514cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2024-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac15,8"
+   ],
+   "key": "Mac15,8",
+   "marketing_name": "MacBook Pro (14-inch, 16-core M3 Max, Nov 2023)",
+   "released": [
+    "2023-11-09"
+   ],
+   "soc": "M3 Max"
+  },
+  {
+   "a_numbers": [
+    "A2991"
+   ],
+   "announced": "2023-10-30",
+   "arch": "arm64e",
+   "board_config": "J516cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2024-10-30"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac15,9"
+   ],
+   "key": "Mac15,9",
+   "marketing_name": "MacBook Pro (16-inch, 16-core M3 Max, Nov 2023)",
+   "released": [
+    "2023-11-09"
+   ],
+   "soc": "M3 Max"
+  },
+  {
+   "a_numbers": [
+    "A3112"
+   ],
+   "announced": "2024-10-30",
+   "arch": "arm64e",
+   "board_config": "J604AP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2025-10-15"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac16,1"
+   ],
+   "key": "Mac16,1",
+   "marketing_name": "MacBook Pro (14-inch, M4, Nov 2024)",
+   "released": [
+    "2024-11-08"
+   ],
+   "soc": "M4"
+  },
+  {
+   "a_numbers": [
+    "A3186"
+   ],
+   "announced": "2024-10-30",
+   "arch": "arm64e",
+   "board_config": "J616cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2026-03-03"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac16,5"
+   ],
+   "key": "Mac16,5",
+   "marketing_name": "MacBook Pro (16-inch, M4 Max, Nov 2024)",
+   "released": [
+    "2024-11-08"
+   ],
+   "soc": "M4 Max"
+  },
+  {
+   "a_numbers": [
+    "A3185"
+   ],
+   "announced": "2024-10-30",
+   "arch": "arm64e",
+   "board_config": "J614cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2026-03-03"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac16,6"
+   ],
+   "key": "Mac16,6",
+   "marketing_name": "MacBook Pro (14-inch, M4 Max, Nov 2024)",
+   "released": [
+    "2024-11-08"
+   ],
+   "soc": "M4 Max"
+  },
+  {
+   "a_numbers": [
+    "A3403"
+   ],
+   "announced": "2024-10-30",
+   "arch": "arm64e",
+   "board_config": "J616sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2026-03-03"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac16,7"
+   ],
+   "key": "Mac16,7",
+   "marketing_name": "MacBook Pro (16-inch, M4 Pro, Nov 2024)",
+   "released": [
+    "2024-11-08"
+   ],
+   "soc": "M4 Pro"
+  },
+  {
+   "a_numbers": [
+    "A3401"
+   ],
+   "announced": "2024-10-30",
+   "arch": "arm64e",
+   "board_config": "J614sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2026-03-03"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac16,8"
+   ],
+   "key": "Mac16,8",
+   "marketing_name": "MacBook Pro (14-inch, M4 Pro, Nov 2024)",
+   "released": [
+    "2024-11-08"
+   ],
+   "soc": "M4 Pro"
+  },
+  {
+   "a_numbers": [
+    "A3376"
+   ],
+   "announced": "2026-10-28",
+   "arch": "arm64e",
+   "board_config": "K116cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,10"
+   ],
+   "key": "Mac17,10",
+   "marketing_name": "MacBook Pro (16-inch PROLED XDR, M5 Max)",
+   "released": [
+    "2026-11-06"
+   ],
+   "soc": "M5 Max"
+  },
+  {
+   "a_numbers": [
+    "A3375"
+   ],
+   "announced": "2026-10-28",
+   "arch": "arm64e",
+   "board_config": "K114cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,11"
+   ],
+   "key": "Mac17,11",
+   "marketing_name": "MacBook Pro (14-inch PROLED XDR, M5 Max)",
+   "released": [
+    "2026-11-06"
+   ],
+   "soc": "M5 Max"
+  },
+  {
+   "a_numbers": [
+    "A3469"
+   ],
+   "announced": "2026-10-28",
+   "arch": "arm64e",
+   "board_config": "K116sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,12"
+   ],
+   "key": "Mac17,12",
+   "marketing_name": "MacBook Pro (16-inch PROLED XDR, M5 Pro)",
+   "released": [
+    "2026-11-06"
+   ],
+   "soc": "M5 Pro"
+  },
+  {
+   "a_numbers": [
+    "A3468"
+   ],
+   "announced": "2026-10-28",
+   "arch": "arm64e",
+   "board_config": "K114sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,13"
+   ],
+   "key": "Mac17,13",
+   "marketing_name": "MacBook Pro (14-inch PROLED XDR, M5 Pro)",
+   "released": [
+    "2026-11-06"
+   ],
+   "soc": "M5 Pro"
+  },
+  {
+   "a_numbers": [
+    "A3434"
+   ],
+   "announced": "2025-10-15",
+   "arch": "arm64e",
+   "board_config": "J704AP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [
+    "2026-10-27"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,2"
+   ],
+   "key": "Mac17,2",
+   "marketing_name": "MacBook Pro 14-inch (M5)",
+   "released": [
+    "2025-10-22"
+   ],
+   "soc": "M5"
+  },
+  {
+   "a_numbers": [
+    "A3429"
+   ],
+   "announced": "2026-03-03",
+   "arch": "arm64e",
+   "board_config": "J716cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,6"
+   ],
+   "key": "Mac17,6",
+   "marketing_name": "MacBook Pro (16-inch, M5 Max)",
+   "released": [
+    "2026-03-11"
+   ],
+   "soc": "M5 Max"
+  },
+  {
+   "a_numbers": [
+    "A3427"
+   ],
+   "announced": "2026-03-03",
+   "arch": "arm64e",
+   "board_config": "J714cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,7"
+   ],
+   "key": "Mac17,7",
+   "marketing_name": "MacBook Pro (14-inch, M5 Max)",
+   "released": [
+    "2026-03-11"
+   ],
+   "soc": "M5 Max"
+  },
+  {
+   "a_numbers": [
+    "A3428"
+   ],
+   "announced": "2026-03-03",
+   "arch": "arm64e",
+   "board_config": "J716sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,8"
+   ],
+   "key": "Mac17,8",
+   "marketing_name": "MacBook Pro (16-inch, M5 Pro)",
+   "released": [
+    "2026-03-11"
+   ],
+   "soc": "M5 Pro"
+  },
+  {
+   "a_numbers": [
+    "A3426"
+   ],
+   "announced": "2026-03-03",
+   "arch": "arm64e",
+   "board_config": "J714sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac17,9"
+   ],
+   "key": "Mac17,9",
+   "marketing_name": "MacBook Pro (14-inch, M5 Pro)",
+   "released": [
+    "2026-03-11"
+   ],
+   "soc": "M5 Pro"
+  },
+  {
+   "a_numbers": [
+    "A3536"
+   ],
+   "announced": "2026-10-27",
+   "arch": "arm64e.x1",
+   "board_config": "J804AP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Black"
+   ],
+   "discontinued": [],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "Mac18,1"
+   ],
+   "key": "Mac18,1",
+   "marketing_name": "MacBook Pro 14-inch (M6)",
+   "released": [
+    "2026-11-06"
+   ],
+   "soc": "M6"
+  },
+  {
+   "a_numbers": [
+    "A1150"
+   ],
+   "announced": "2006-01-10",
+   "arch": "x86",
+   "board_config": null,
+   "board_id": "Mac-F425BEC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2006-10-24"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro1,1"
+   ],
+   "key": "MacBookPro1,1",
+   "marketing_name": "MacBook Pro (15-inch, Early 2006)",
+   "released": [
+    "2006-02-14"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1151"
+   ],
+   "announced": "2006-04-24",
+   "arch": "x86",
+   "board_config": null,
+   "board_id": "Mac-F42DBEC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2006-10-24"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro1,2"
+   ],
+   "key": "MacBookPro1,2",
+   "marketing_name": "MacBook Pro (17-inch, Early 2006)",
+   "released": [
+    "2006-04-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1398"
+   ],
+   "announced": "2013-02-13",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-C3EC7CD22292981F",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2013-10-22"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro10,1"
+   ],
+   "key": "MacBookPro10,1-Early-2013",
+   "marketing_name": "MacBook Pro (Retina, 15-inch, Early 2013)",
+   "released": [
+    "2013-02-13"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1398"
+   ],
+   "announced": "2012-06-11",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-C3EC7CD22292981F",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2013-02-13"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro10,1"
+   ],
+   "key": "MacBookPro10,1-Mid-2012",
+   "marketing_name": "MacBook Pro (Retina, 15-inch, Mid 2012)",
+   "released": [
+    "2012-06-11"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1425"
+   ],
+   "announced": "2013-02-13",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-AFD8A9D944EA4843",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2013-10-22"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro10,2"
+   ],
+   "key": "MacBookPro10,2-Early-2013",
+   "marketing_name": "MacBook Pro (Retina, 13-inch, Early 2013)",
+   "released": [
+    "2013-02-13"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1425"
+   ],
+   "announced": "2012-10-23",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-AFD8A9D944EA4843",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2013-10-22"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro10,2"
+   ],
+   "key": "MacBookPro10,2-Late-2012",
+   "marketing_name": "MacBook Pro (Retina, 13-inch, Late 2012)",
+   "released": [
+    "2012-10-23"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1502"
+   ],
+   "announced": "2013-10-23",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-189A3D4F975D5FFC",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2014-07-29"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro11,1"
+   ],
+   "key": "MacBookPro11,1-Late-2013",
+   "marketing_name": "MacBook Pro (Retina, 13-inch, Late 2013)",
+   "released": [
+    "2013-10-22"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1502"
+   ],
+   "announced": "2014-07-29",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-189A3D4F975D5FFC",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2015-03-09"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro11,1"
+   ],
+   "key": "MacBookPro11,1-Mid-2014",
+   "marketing_name": "MacBook Pro (Retina, 13-inch, Mid 2014)",
+   "released": [
+    "2014-07-29"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1398"
+   ],
+   "announced": "2013-10-23",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-3CBD00234E554E41",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2014-07-29"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro11,2"
+   ],
+   "key": "MacBookPro11,2-Late-2013",
+   "marketing_name": "MacBook Pro (Retina, 15-inch, Late 2013, Integrated graphics)",
+   "released": [
+    "2013-10-22"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1398"
+   ],
+   "announced": "2014-07-29",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-3CBD00234E554E41",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2015-05-19"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro11,2"
+   ],
+   "key": "MacBookPro11,2-Mid-2014",
+   "marketing_name": "MacBook Pro (Retina, 15-inch, Mid 2014, Integrated graphics)",
+   "released": [
+    "2014-07-29"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1398"
+   ],
+   "announced": "2013-10-23",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-2BD1B31983FE1663",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2014-07-29"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro11,3"
+   ],
+   "key": "MacBookPro11,3-Late-2013",
+   "marketing_name": "MacBook Pro (Retina, 15-inch, Late 2013, Dedicated graphics)",
+   "released": [
+    "2013-10-22"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1398"
+   ],
+   "announced": "2014-07-29",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-2BD1B31983FE1663",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2015-05-19"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro11,3"
+   ],
+   "key": "MacBookPro11,3-Mid-2014",
+   "marketing_name": "MacBook Pro (Retina, 15-inch, Mid 2014, Dedicated graphics)",
+   "released": [
+    "2014-07-29"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1398"
+   ],
+   "announced": "2015-05-19",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-06F11FD93F0323C5",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2018-07-12"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro11,4"
+   ],
+   "key": "MacBookPro11,4",
+   "marketing_name": "MacBook Pro (Retina, 15-inch, Mid 2015, Integrated graphics)",
+   "released": [
+    "2015-05-19"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1398"
+   ],
+   "announced": "2015-05-19",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-06F11F11946D27C5",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2018-07-12"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro11,5"
+   ],
+   "key": "MacBookPro11,5",
+   "marketing_name": "MacBook Pro (Retina, 15-inch, Mid 2015, Dedicated graphics)",
+   "released": [
+    "2015-05-19"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1502"
+   ],
+   "announced": "2015-03-09",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-E43C1C25D4880AD6",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2017-06-05"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro12,1"
+   ],
+   "key": "MacBookPro12,1",
+   "marketing_name": "MacBook Pro (Retina, 13-inch, Early 2015)",
+   "released": [
+    "2015-03-09"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1708"
+   ],
+   "announced": "2016-10-27",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-473D31EABEB93F9B",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2017-06-05"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro13,1"
+   ],
+   "key": "MacBookPro13,1",
+   "marketing_name": "MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)",
+   "released": [
+    "2016-10-27"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1706"
+   ],
+   "announced": "2016-10-27",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-66E35819EE2D0D05",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2017-06-05"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro13,2"
+   ],
+   "key": "MacBookPro13,2",
+   "marketing_name": "MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)",
+   "released": [
+    "2016-10-27"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1707"
+   ],
+   "announced": "2016-10-27",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-A5C67F76ED83108C",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2017-06-05"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro13,3"
+   ],
+   "key": "MacBookPro13,3",
+   "marketing_name": "MacBook Pro (15-inch, 2016)",
+   "released": [
+    "2016-10-27"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1708"
+   ],
+   "announced": "2017-06-05",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-B4831CEBD52A0C4C",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2019-07-09"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro14,1"
+   ],
+   "key": "MacBookPro14,1",
+   "marketing_name": "MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports)",
+   "released": [
+    "2017-06-07"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1706"
+   ],
+   "announced": "2017-06-05",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-CAD6701F7CEA0921",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2018-07-12"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro14,2"
+   ],
+   "key": "MacBookPro14,2",
+   "marketing_name": "MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)",
+   "released": [
+    "2017-06-07"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1707"
+   ],
+   "announced": "2017-06-05",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-551B86E5744E2388",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2018-07-12"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro14,3"
+   ],
+   "key": "MacBookPro14,3",
+   "marketing_name": "MacBook Pro (15-inch, 2017)",
+   "released": [
+    "2017-06-07"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1990"
+   ],
+   "announced": "2018-07-12",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-937A206F2EE63C01",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2019-05-21"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro15,1"
+   ],
+   "key": "MacBookPro15,1-2018",
+   "marketing_name": "MacBook Pro (15-inch, Mid 2018)",
+   "released": [
+    "2018-07-12"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1990"
+   ],
+   "announced": "2019-05-19",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-937A206F2EE63C01",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2019-11-13"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro15,1"
+   ],
+   "key": "MacBookPro15,1-2019",
+   "marketing_name": "MacBook Pro (15-inch, 2019)",
+   "released": [
+    "2019-05-21"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1989"
+   ],
+   "announced": "2018-07-12",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-827FB448E656EC26",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2019-05-21"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro15,2"
+   ],
+   "key": "MacBookPro15,2-2018",
+   "marketing_name": "MacBook Pro (13-inch, 2018)",
+   "released": [
+    "2018-07-12"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1989"
+   ],
+   "announced": "2019-05-19",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-827FB448E656EC26",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2020-05-04"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro15,2"
+   ],
+   "key": "MacBookPro15,2-2019",
+   "marketing_name": "MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports)",
+   "released": [
+    "2019-05-21"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1990"
+   ],
+   "announced": "2018-10-30",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-1E7E29AD0135F9BC",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2019-05-21"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro15,3"
+   ],
+   "key": "MacBookPro15,3-2018",
+   "marketing_name": "MacBook Pro (15-inch, Late 2018, Radeon Pro Vega Graphics)",
+   "released": [
+    "2018-11-14"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1990"
+   ],
+   "announced": "2019-05-19",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-1E7E29AD0135F9BC",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2019-11-13"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro15,3"
+   ],
+   "key": "MacBookPro15,3-2019",
+   "marketing_name": "MacBook Pro (15-inch, 2019, Radeon Pro Vega Graphics)",
+   "released": [
+    "2019-05-21"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2159"
+   ],
+   "announced": "2019-07-09",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-53FDB3D8DB8CA971",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2020-05-04"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro15,4"
+   ],
+   "key": "MacBookPro15,4",
+   "marketing_name": "MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)",
+   "released": [
+    "2019-07-09"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2141"
+   ],
+   "announced": "2019-11-13",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-E1008331FDC96864",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2021-10-18"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro16,1"
+   ],
+   "key": "MacBookPro16,1",
+   "marketing_name": "MacBook Pro (16-inch, 2019)",
+   "released": [
+    "2019-11-13"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2251"
+   ],
+   "announced": "2020-05-04",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-5F9802EFE386AA28",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2020-11-10"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro16,2"
+   ],
+   "key": "MacBookPro16,2",
+   "marketing_name": "MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports)",
+   "released": [
+    "2020-05-04"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2289"
+   ],
+   "announced": "2020-05-04",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-E7203C0F68AA0004",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2020-11-10"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro16,3"
+   ],
+   "key": "MacBookPro16,3",
+   "marketing_name": "MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)",
+   "released": [
+    "2020-05-04"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2141"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-A61BADE1FDAD7B05",
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2021-10-18"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro16,4"
+   ],
+   "key": "MacBookPro16,4",
+   "marketing_name": "MacBook Pro (16-inch, 2019, Radeon Pro 5600M Graphics)",
+   "released": [
+    "2020-06-15"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A2338"
+   ],
+   "announced": "2020-11-10",
+   "arch": "arm64e",
+   "board_config": "J293AP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2022-06-06"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro17,1"
+   ],
+   "key": "MacBookPro17,1",
+   "marketing_name": "MacBook Pro (13-inch, M1, 2020)",
+   "released": [
+    "2020-11-17"
+   ],
+   "soc": "M1"
+  },
+  {
+   "a_numbers": [
+    "A2485"
+   ],
+   "announced": "2021-10-18",
+   "arch": "arm64e",
+   "board_config": "J316sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-01-17"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro18,1"
+   ],
+   "key": "MacBookPro18,1",
+   "marketing_name": "MacBook Pro (16-inch, M1 Pro, 2021)",
+   "released": [
+    "2021-10-18"
+   ],
+   "soc": "M1 Pro"
+  },
+  {
+   "a_numbers": [
+    "A2485"
+   ],
+   "announced": "2021-10-18",
+   "arch": "arm64e",
+   "board_config": "J316cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-01-17"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro18,2"
+   ],
+   "key": "MacBookPro18,2",
+   "marketing_name": "MacBook Pro (16-inch, M1 Max, 2021)",
+   "released": [
+    "2021-10-18"
+   ],
+   "soc": "M1 Max"
+  },
+  {
+   "a_numbers": [
+    "A2442"
+   ],
+   "announced": "2021-10-18",
+   "arch": "arm64e",
+   "board_config": "J314sAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-01-17"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro18,3"
+   ],
+   "key": "MacBookPro18,3",
+   "marketing_name": "MacBook Pro (14-inch, M1 Pro, 2021)",
+   "released": [
+    "2021-10-18"
+   ],
+   "soc": "M1 Pro"
+  },
+  {
+   "a_numbers": [
+    "A2442"
+   ],
+   "announced": "2021-10-18",
+   "arch": "arm64e",
+   "board_config": "J314cAP",
+   "board_id": null,
+   "colors": [
+    "Silver",
+    "Space Gray"
+   ],
+   "discontinued": [
+    "2023-01-17"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro18,4"
+   ],
+   "key": "MacBookPro18,4",
+   "marketing_name": "MacBook Pro (14-inch, M1 Max, 2021)",
+   "released": [
+    "2021-10-18"
+   ],
+   "soc": "M1 Max"
+  },
+  {
+   "a_numbers": [
+    "A1212"
+   ],
+   "announced": "2006-10-24",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42189C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2007-06-05"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro2,1"
+   ],
+   "key": "MacBookPro2,1",
+   "marketing_name": "MacBook Pro (17-inch, Late 2006)",
+   "released": [
+    "2006-10-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1211"
+   ],
+   "announced": "2006-10-24",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42187C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2007-06-05"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro2,2"
+   ],
+   "key": "MacBookPro2,2",
+   "marketing_name": "MacBook Pro (15-inch, Late 2006)",
+   "released": [
+    "2006-10-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1226"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F4238BC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2008-02-26"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro3,1"
+   ],
+   "key": "MacBookPro3,1-15-inch-Late-2007",
+   "marketing_name": "MacBook Pro (15-inch, Late 2007)",
+   "released": [
+    "2007-11-01"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1226"
+   ],
+   "announced": "2007-06-05",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F4238BC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2007-11-01"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro3,1"
+   ],
+   "key": "MacBookPro3,1-15-inch-Mid-2007",
+   "marketing_name": "MacBook Pro (15-inch, Mid 2007)",
+   "released": [
+    "2007-06-05"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1229"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42388C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2008-02-26"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro3,1"
+   ],
+   "key": "MacBookPro3,1-17-inch-Late-2007",
+   "marketing_name": "MacBook Pro (17-inch, Late 2007)",
+   "released": [
+    "2007-11-01"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1229"
+   ],
+   "announced": "2007-06-05",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42388C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2007-11-01"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro3,1"
+   ],
+   "key": "MacBookPro3,1-17-inch-Mid-2007",
+   "marketing_name": "MacBook Pro (17-inch, Mid 2007)",
+   "released": [
+    "2007-06-05"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1260"
+   ],
+   "announced": "2008-02-26",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42C89C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2008-10-14"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro4,1"
+   ],
+   "key": "MacBookPro4,1-15-inch",
+   "marketing_name": "MacBook Pro (15-inch, Early 2008)",
+   "released": [
+    "2008-02-26"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1261"
+   ],
+   "announced": "2008-02-26",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42C86C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2009-01-06"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro4,1"
+   ],
+   "key": "MacBookPro4,1-17-inch",
+   "marketing_name": "MacBook Pro (17-inch, Early 2008)",
+   "released": [
+    "2008-02-26"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1286"
+   ],
+   "announced": "2008-10-14",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42D86C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2009-03-03"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro5,1"
+   ],
+   "key": "MacBookPro5,1-2008",
+   "marketing_name": "MacBook Pro (15-inch, Late 2008)",
+   "released": [
+    "2008-10-14"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1286"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F42D86A9",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2009-06-08"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro5,1"
+   ],
+   "key": "MacBookPro5,1-2009",
+   "marketing_name": "MacBook Pro (15-inch, Early 2009)",
+   "released": [
+    "2009-03-03"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1297"
+   ],
+   "announced": "2009-01-06",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F2268EC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2009-06-08"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro5,2"
+   ],
+   "key": "MacBookPro5,2-Early-2009",
+   "marketing_name": "MacBook Pro (17-inch, Early 2009)",
+   "released": [
+    "2009-02-06"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1297"
+   ],
+   "announced": "2009-06-08",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F2268EC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2010-04-13"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro5,2"
+   ],
+   "key": "MacBookPro5,2-Mid-2009",
+   "marketing_name": "MacBook Pro (17-inch, Mid 2009)",
+   "released": [
+    "2009-06-08"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1286"
+   ],
+   "announced": "2009-06-08",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22587C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2010-04-13"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro5,3"
+   ],
+   "key": "MacBookPro5,3",
+   "marketing_name": "MacBook Pro (15-inch, Mid 2009, Dedicated Graphics)",
+   "released": [
+    "2009-06-08"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1286"
+   ],
+   "announced": "2009-06-08",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22587A1",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2010-04-13"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro5,4"
+   ],
+   "key": "MacBookPro5,4",
+   "marketing_name": "MacBook Pro (15-inch, Mid 2009, Integrated Graphics)",
+   "released": [
+    "2009-06-08"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1278"
+   ],
+   "announced": "2009-06-08",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F2268AC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2010-04-13"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro5,5"
+   ],
+   "key": "MacBookPro5,5",
+   "marketing_name": "MacBook Pro (13-inch, Mid 2009)",
+   "released": [
+    "2009-06-08"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1297"
+   ],
+   "announced": "2010-04-13",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22589C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2011-02-24"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro6,1"
+   ],
+   "key": "MacBookPro6,1",
+   "marketing_name": "MacBook Pro (17-inch, Mid 2010)",
+   "released": [
+    "2010-04-13",
+    "2010-10-20"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1286"
+   ],
+   "announced": "2010-04-13",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F22586C8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2011-02-24"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro6,2"
+   ],
+   "key": "MacBookPro6,2",
+   "marketing_name": "MacBook Pro (15-inch, Mid 2010)",
+   "released": [
+    "2010-04-13"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1278"
+   ],
+   "announced": "2010-04-13",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-F222BEC8",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2011-02-24"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro7,1"
+   ],
+   "key": "MacBookPro7,1",
+   "marketing_name": "MacBook Pro (13-inch, Mid 2010)",
+   "released": [
+    "2010-04-13"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1278"
+   ],
+   "announced": "2011-02-24",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-94245B3640C91C81",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2011-10-24"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro8,1"
+   ],
+   "key": "MacBookPro8,1-Early-2011",
+   "marketing_name": "MacBook Pro (13-inch, Early 2011)",
+   "released": [
+    "2011-02-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1278"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-94245B3640C91C81",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2012-06-11"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro8,1"
+   ],
+   "key": "MacBookPro8,1-Late-2011",
+   "marketing_name": "MacBook Pro (13-inch, Late 2011)",
+   "released": [
+    "2011-10-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1286"
+   ],
+   "announced": "2011-02-24",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-94245A3940C91C80",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2011-10-24"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro8,2"
+   ],
+   "key": "MacBookPro8,2-Early-2011",
+   "marketing_name": "MacBook Pro (15-inch, Early 2011)",
+   "released": [
+    "2011-02-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1286"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-94245A3940C91C80",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2012-06-11"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro8,2"
+   ],
+   "key": "MacBookPro8,2-Late-2011",
+   "marketing_name": "MacBook Pro (15-inch, Late 2011)",
+   "released": [
+    "2011-10-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1297"
+   ],
+   "announced": "2011-02-24",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-942459F5819B171B",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2011-10-24"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro8,3"
+   ],
+   "key": "MacBookPro8,3-Early-2011",
+   "marketing_name": "MacBook Pro (17-inch, Early 2011)",
+   "released": [
+    "2011-02-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1297"
+   ],
+   "announced": null,
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-942459F5819B171B",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2012-06-11"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro8,3"
+   ],
+   "key": "MacBookPro8,3-Late-2011",
+   "marketing_name": "MacBook Pro (17-inch, Late 2011)",
+   "released": [
+    "2011-10-24"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1286"
+   ],
+   "announced": "2012-06-11",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-4B7AC7E43945597E",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2013-10-22"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro9,1"
+   ],
+   "key": "MacBookPro9,1",
+   "marketing_name": "MacBook Pro (15-inch, Mid 2012)",
+   "released": [
+    "2012-06-11"
+   ],
+   "soc": null
+  },
+  {
+   "a_numbers": [
+    "A1278"
+   ],
+   "announced": "2012-06-11",
+   "arch": "x86-64",
+   "board_config": null,
+   "board_id": "Mac-6F01561E16C75D06",
+   "colors": [
+    "Silver"
+   ],
+   "discontinued": [
+    "2016-10-27"
+   ],
+   "family": "MacBook Pro",
+   "hw_models": [
+    "MacBookPro9,2"
+   ],
+   "key": "MacBookPro9,2",
+   "marketing_name": "MacBook Pro (13-inch, Mid 2012)",
+   "released": [
+    "2012-06-11"
+   ],
+   "soc": null
+  }
+ ],
+ "retrieved_at": "2026-12-15T18:26:36+00:00",
+ "source": "https://api.appledb.dev/device/main.json"
+}
