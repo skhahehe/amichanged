@@ -173,10 +173,19 @@ pub fn run() {
         .expect("error while running Am I Changed?");
 }
 
+/// GitHub's macOS runners are VMs: no battery, NVMe drive or SMC sensors to read.
+#[cfg(test)]
+pub(crate) fn no_real_hardware() -> bool {
+    std::env::var_os("CI").is_some()
+}
+
 #[cfg(test)]
 mod tests {
     #[test]
     fn live_snapshot_on_this_mac() {
+        if crate::no_real_hardware() {
+            return eprintln!("skipped: CI runners are VMs without Mac hardware");
+        }
         let s = super::take_snapshot();
         let text = super::summary_text(&s);
         eprintln!("{text}");

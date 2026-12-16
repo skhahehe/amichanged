@@ -62,6 +62,9 @@ mod tests {
 
     #[test]
     fn reads_identity_from_this_mac() {
+        if crate::no_real_hardware() {
+            return eprintln!("skipped: CI runners are VMs without Mac hardware");
+        }
         let s = read();
         let hw = s.hw_model.expect("hw.model");
         assert!(hw.starts_with("Mac"), "{hw}");

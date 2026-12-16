@@ -608,6 +608,9 @@ mod tests {
 
     #[test]
     fn live_registry_read() {
+        if crate::no_real_hardware() {
+            return eprintln!("skipped: CI runners are VMs without Mac hardware");
+        }
         eprintln!("smc battery temps: {:?}", read_smc_battery_temps());
         if cfg!(target_arch = "x86_64") {
             assert!(read_board_id().is_some_and(|b| b.starts_with("Mac-")));

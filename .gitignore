@@ -8,3 +8,4 @@ app/dist/
 app/src-tauri/target/
 pipeline/.venv/
 app/src-tauri/gen/
+app/release/

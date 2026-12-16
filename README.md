@@ -3,7 +3,7 @@
 Two parts:
 
 - **`pipeline/`**: builds an evidence-backed MacBook hardware, parts and battery database (`pipeline/dist/mac_hardware.db` + `.json`).
-- **`app/`**: an offline macOS app that embeds that JSON and checks whether a Mac's battery is original. Rust readers, verdict engine (Stage 2) and UI (Stage 3) are built; DMG packaging (Stage 4) is not.
+- **`app/`**: an offline macOS app that embeds that JSON and checks whether a Mac's battery is original. Rust readers, verdict engine, UI and universal DMG packaging are built.
 
 ## Pipeline
 
@@ -95,6 +95,26 @@ Verdict rules that the spec made decisive but that have innocent explanations ar
 "Original" is only claimed when the maker is a known Apple supplier and the pack date falls inside the model's production window. Otherwise the verdict is "UNDETERMINED".
 
 Sandbox: `Entitlements.plist` turns the App Sandbox on with no network entitlement. Tested on a signed build: SMART needs the `AppleNVMeSMARTUserClient` exception and SMC needs `AppleSMCClient`. Without them both reads come back empty.
+
+## Releases
+
+`.github/workflows/release.yml` runs every test on each push and pull request (macOS runner; tests that read real battery/SSD/SMC hardware skip themselves on CI VMs). Pushing a version tag also builds and publishes a release:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+The release job:
+1. Sets the app version from the tag (`v0.2.0` → `0.2.0`).
+2. Runs `app/scripts/package_universal_dmg.sh`, which builds one universal (arm64 + x86_64) app and an ad-hoc signed DMG, then fails unless:
+   - the binary holds both architectures,
+   - it links only Apple system libraries,
+   - the signature verifies,
+   - the sandbox is on and there is no network entitlement.
+3. Publishes a GitHub release with the DMG, its SHA-256, and notes from `app/scripts/release_notes.sh`: every commit since the previous tag with its full message, plus install steps. Tags with a suffix such as `v0.2.0-beta.1` become pre-releases.
+
+Build the same DMG locally with `app/scripts/package_universal_dmg.sh` (output in `app/release/`). The app is not notarized, since that needs a paid Apple Developer account. Users approve the first launch under System Settings → Privacy & Security.
 
 ## Manual data tasks (things only you can do)
 

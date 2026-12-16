@@ -5,9 +5,11 @@
   "description": "Offline MacBook battery and hardware forensics (UI)",
   "scripts": {
     "build": "tsc -p . && node -e \"const fs=require('fs');for(const f of ['index.html','styles.css'])fs.copyFileSync('src/'+f,'dist/'+f)\"",
-    "typecheck": "tsc -p . --noEmit"
+    "typecheck": "tsc -p . --noEmit",
+    "tauri": "tauri"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "~2.11.5",
     "typescript": "~5.9.0"
   }
 }
