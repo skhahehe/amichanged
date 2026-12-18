@@ -38,8 +38,14 @@ echo "links: Apple system libraries only"
 codesign --verify --deep --strict "$APP" || fail "signature does not verify"
 ents=$(codesign -d --entitlements - --xml "$APP" 2>/dev/null)
 [[ "$ents" == *com.apple.security.app-sandbox* ]] || fail "App Sandbox entitlement missing"
-[[ "$ents" != *com.apple.security.network* ]] || fail "a network entitlement is present"
-echo "signature: ad-hoc, sandboxed, no network entitlement"
+# network.client is only there because WebKit refuses to start without it (see Entitlements.plist).
+[[ "$ents" != *com.apple.security.network.server* ]] || fail "network.server entitlement is present"
+echo "signature: ad-hoc, sandboxed, no network.server entitlement"
+# So "offline" rests on the code: no HTTP/socket client crate may be compiled in.
+netcrates=$(cd src-tauri && cargo tree -e normal --prefix none | sed 's/ v.*//' | sort -u |
+  grep -xE 'reqwest|hyper|hyper-util|ureq|curl|isahc|surf|attohttpc|tungstenite|tokio-tungstenite|rustls|native-tls|openssl|tauri-plugin-http|tauri-plugin-updater|tauri-plugin-websocket' || true)
+[[ -z "$netcrates" ]] || fail "network client code is compiled in: $netcrates"
+echo "code: no network client crates"
 hdiutil verify -quiet "$DMG" || fail "dmg does not verify"
 
 mkdir -p release

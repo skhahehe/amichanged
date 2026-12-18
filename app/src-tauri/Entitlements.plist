@@ -2,9 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- App Sandbox on, and no com.apple.security.network.client / network.server:
-	     the OS itself refuses any network connection from this app. -->
 	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Required by WebKit, not by this app: on macOS 26 WebKit's networking helper quits at
+	     launch without it, even for the built-in page, and the window stays blank (v0.1.0).
+	     The app still never goes online: it contains no network client code (the release
+	     build checks this), and the page's CSP allows only the app's own files and IPC.
+	     There is no network.server entitlement, so nothing can connect in. -->
+	<key>com.apple.security.network.client</key>
 	<true/>
 	<!-- Export JSON snapshot / report into ~/Downloads. -->
 	<key>com.apple.security.files.downloads.read-write</key>

@@ -21,7 +21,7 @@ cat <<'NOTES'
 2. Open it and drag **Am I Changed** to Applications.
 3. The app is ad-hoc signed, not notarized by Apple, so macOS blocks the first launch. Try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-The app is fully offline: it runs in the App Sandbox with no network entitlement, so macOS itself blocks any connection. It installs nothing else and needs no Xcode tools, Homebrew or Python.
+The app is fully offline: it contains no network code, its window may load only the app's own files, and it runs in the App Sandbox. It installs nothing else and needs no Xcode tools, Homebrew or Python.
 
 To check the download: `shasum -a 256 -c AmIChanged-*-universal.dmg.sha256` in the folder holding both files.
 NOTES

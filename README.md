@@ -94,7 +94,7 @@ Verdict rules that the spec made decisive but that have innocent explanations ar
 
 "Original" is only claimed when the maker is a known Apple supplier and the pack date falls inside the model's production window. Otherwise the verdict is "UNDETERMINED".
 
-Sandbox: `Entitlements.plist` turns the App Sandbox on with no network entitlement. Tested on a signed build: SMART needs the `AppleNVMeSMARTUserClient` exception and SMC needs `AppleSMCClient`. Without them both reads come back empty.
+Sandbox: `Entitlements.plist` turns the App Sandbox on. It also grants `network.client`, only because WebKit on macOS 26 will not start without it (the window stays blank); the app has no network client code, the page's CSP allows only the app's own files, and there is no `network.server`. Tested on a signed build: SMART needs the `AppleNVMeSMARTUserClient` exception and SMC needs `AppleSMCClient`. Without them both reads come back empty.
 
 ## Releases
 
@@ -111,7 +111,10 @@ The release job:
    - the binary holds both architectures,
    - it links only Apple system libraries,
    - the signature verifies,
-   - the sandbox is on and there is no network entitlement.
+   - the sandbox is on and there is no `network.server` entitlement,
+   - no network client crate (reqwest, hyper, rustls, …) is compiled in.
+
+   Before that, a smoke job opens the real sandboxed app on an Apple Silicon runner and fails unless its window loads; it keeps a screenshot and the WebKit/sandbox log as a build artifact.
 3. Publishes a GitHub release with the DMG, its SHA-256, and notes from `app/scripts/release_notes.sh`: every commit since the previous tag with its full message, plus install steps. Tags with a suffix such as `v0.2.0-beta.1` become pre-releases.
 
 Build the same DMG locally with `app/scripts/package_universal_dmg.sh` (output in `app/release/`). The app is not notarized, since that needs a paid Apple Developer account. Users approve the first launch under System Settings → Privacy & Security.
