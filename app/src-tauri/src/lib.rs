@@ -101,31 +101,35 @@ pub fn summary_text(s: &Snapshot) -> String {
     out.join("\n")
 }
 
+/// Logs each UI call in debug builds, or when AMI_TRACE_IPC is set: CI's smoke test
+/// uses it to prove the window's page loaded and reached the Rust side.
+fn trace_ipc(cmd: &str) {
+    if cfg!(debug_assertions) || std::env::var_os("AMI_TRACE_IPC").is_some() {
+        eprintln!("ipc: {cmd}");
+    }
+}
+
 #[tauri::command]
 fn get_snapshot() -> Snapshot {
-    #[cfg(debug_assertions)]
-    eprintln!("ipc: get_snapshot");
+    trace_ipc("get_snapshot");
     take_snapshot()
 }
 
 #[tauri::command]
 fn diagnostic_summary() -> String {
-    #[cfg(debug_assertions)]
-    eprintln!("ipc: diagnostic_summary");
+    trace_ipc("diagnostic_summary");
     summary_text(&take_snapshot())
 }
 
 #[tauri::command]
 fn catalog_rows(query: Option<String>) -> Vec<CatalogRow> {
-    #[cfg(debug_assertions)]
-    eprintln!("ipc: catalog_rows");
+    trace_ipc("catalog_rows");
     db::search(query.as_deref().unwrap_or(""))
 }
 
 #[tauri::command]
 fn get_model(hw_model: String) -> Option<Model> {
-    #[cfg(debug_assertions)]
-    eprintln!("ipc: get_model");
+    trace_ipc("get_model");
     db::find(&hw_model).cloned()
 }
 
@@ -138,8 +142,7 @@ fn catalog_info() -> (std::collections::BTreeMap<String, String>, std::collectio
 /// Writes the snapshot JSON into ~/Downloads and returns the path.
 #[tauri::command]
 fn export_snapshot() -> Result<String, String> {
-    #[cfg(debug_assertions)]
-    eprintln!("ipc: export_snapshot");
+    trace_ipc("export_snapshot");
     let s = take_snapshot();
     let home = std::env::var("HOME").map_err(|e| e.to_string())?;
     let hw = s.system.hw_model.clone().unwrap_or_else(|| "Mac".into()).replace(',', "_");
@@ -152,8 +155,7 @@ fn export_snapshot() -> Result<String, String> {
 /// Native print panel (WKWebView ignores window.print()); "Save as PDF" lives there.
 #[tauri::command]
 fn print_report(window: tauri::WebviewWindow) -> Result<(), String> {
-    #[cfg(debug_assertions)]
-    eprintln!("ipc: print_report");
+    trace_ipc("print_report");
     window.print().map_err(|e| e.to_string())
 }
 

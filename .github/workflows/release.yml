@@ -58,9 +58,58 @@ jobs:
         working-directory: app/src-tauri
         run: cargo test --locked
 
+  # Opens the real, sandboxed, signed app on an Apple Silicon runner. Fails if its window
+  # never loads the page (the v0.1.0 blank-window bug); keeps a screenshot and logs.
+  smoke:
+    name: Launch the app on Apple Silicon
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+      - name: Build the app bundle (same signing and entitlements as the release)
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npm run tauri -- build --bundles app
+      - name: Text mode (no window)
+        working-directory: app
+        run: |
+          sw_vers; uname -m
+          "src-tauri/target/release/bundle/macos/Am I Changed.app/Contents/MacOS/am-i-changed" --print-summary
+      - name: Window mode
+        working-directory: app
+        run: |
+          mkdir -p smoke
+          AMI_TRACE_IPC=1 "src-tauri/target/release/bundle/macos/Am I Changed.app/Contents/MacOS/am-i-changed" > smoke/app.log 2>&1 &
+          pid=$!
+          sleep 25
+          screencapture -x smoke/screen.png || true
+          log show --last 2m --style compact \
+            --predicate 'process == "am-i-changed" OR process BEGINSWITH "com.apple.WebKit" OR sender == "Sandbox"' \
+            > smoke/system.log 2>&1 || true
+          kill $pid 2>/dev/null || true
+          echo "--- app.log"; cat smoke/app.log
+          echo "--- WebKit/sandbox problems"; grep -iE "deny|fail|error|crash" smoke/system.log | tail -60 || true
+          grep -q "ipc: get_snapshot" smoke/app.log || { echo "::error::The window never loaded its page"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke
+          path: app/smoke
+
   release:
     name: Build universal DMG and publish release
-    needs: test
+    needs: [test, smoke]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: macos-latest
     permissions:
