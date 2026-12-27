@@ -107,7 +107,7 @@ A tab of hardware tests. Each runs only when started; results stay in memory and
 | GPU stress | WebGL 2 integer shader over 1024² pixels for 30 s, spot-checked against the same maths on the CPU. Low-power GPU only: on dual-GPU Macs the discrete AMD GPU is never woken (and `NSSupportsAutomaticGraphicsSwitching` keeps the whole app off it), since a failing one can crash the Mac | the app |
 | Screen, speakers, microphone, camera | full-screen colours; left/right tones and a sweep; 3 s recording played back; live preview | the person, with Pass/Fail buttons |
 | Keyboard, trackpad | every key by its physical code; whole-surface coverage, click, right-click, scroll, Force Click | the app |
-| Touch ID | LocalAuthentication: sensor and enrolment status, then an optional finger test | the app (needs a fingerprint set up) |
+| Touch ID | LocalAuthentication finger test. Without an enrolled fingerprint the sensor is reported as not confirmed, because macOS gives the same answer on a VM with no sensor | the app (needs a fingerprint set up) |
 
 Scores are the app's own points (`BENCH_VERSION`), not Geekbench, and there are no reference runs per model yet, so they compare Macs tested with this app rather than rank one against its model. Camera and microphone need `device.camera` / `device.audio-input` entitlements and the usage strings in `src-tauri/Info.plist`; macOS still asks the user first.
 

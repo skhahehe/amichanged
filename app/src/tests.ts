@@ -532,7 +532,7 @@ export function initTests(): void {
         `<button id="spk-left">Left</button> <button id="spk-right">Right</button> <button id="spk-both">Both</button> <button id="spk-sweep">Sweep 40 Hz – 16 kHz</button><div id="spk-verdict"></div>`)}
       ${card("mic", "Microphone", "Records 3 seconds (kept in memory only) and plays it back. macOS asks for permission the first time.", `<button id="mic-run">Record</button>`)}
       ${card("cam", "Camera", "Shows the camera live. macOS asks for permission the first time; nothing is recorded.", `<button id="cam-run">Start</button>`)}
-      ${card("tid", "Touch ID", "Checks the sensor. A finger test needs a fingerprint set up in System Settings.", "")}
+      ${card("tid", "Touch ID", "Tests the sensor with your finger. Needs a fingerprint set up in System Settings; without one the sensor can't be confirmed.", "")}
     </div>`;
   renderResults();
   $("test-results").addEventListener("click", (e) => {
