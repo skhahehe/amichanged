@@ -59,7 +59,8 @@ jobs:
         run: cargo test --locked
 
   # Opens the real, sandboxed, signed app on an Apple Silicon runner. Fails if its window
-  # never loads the page (the v0.1.0 blank-window bug); keeps a screenshot and logs.
+  # never loads the page (the v0.1.0 blank-window bug) or if the Test tab's automatic tests
+  # (CPU, GPU, keyboard logic) fail; keeps a screenshot and logs.
   smoke:
     name: Launch the app on Apple Silicon
     runs-on: macos-latest
@@ -90,9 +91,10 @@ jobs:
         working-directory: app
         run: |
           mkdir -p smoke
-          AMI_TRACE_IPC=1 "src-tauri/target/release/bundle/macos/Am I Changed.app/Contents/MacOS/am-i-changed" > smoke/app.log 2>&1 &
+          AMI_TRACE_IPC=1 AMI_SMOKE=1 "src-tauri/target/release/bundle/macos/Am I Changed.app/Contents/MacOS/am-i-changed" > smoke/app.log 2>&1 &
           pid=$!
-          sleep 25
+          # The window runs the CPU (20 s), GPU (30 s) and keyboard tests by itself, then logs "smoke: done".
+          for i in $(seq 1 120); do grep -q "smoke: done" smoke/app.log && break; sleep 1; done
           screencapture -x smoke/screen.png || true
           log show --last 2m --style compact \
             --predicate 'process == "am-i-changed" OR process BEGINSWITH "com.apple.WebKit" OR sender == "Sandbox"' \
@@ -101,6 +103,10 @@ jobs:
           echo "--- app.log"; cat smoke/app.log
           echo "--- WebKit/sandbox problems"; grep -iE "deny|fail|error|crash" smoke/system.log | tail -60 || true
           grep -q "ipc: get_snapshot" smoke/app.log || { echo "::error::The window never loaded its page"; exit 1; }
+          grep -q "smoke: done" smoke/app.log || { echo "::error::The Test tab's automatic tests never finished"; exit 1; }
+          grep -q "smoke: cpu pass" smoke/app.log || { echo "::error::CPU stress test didn't pass"; exit 1; }
+          grep -q "smoke: keyboard pass" smoke/app.log || { echo "::error::Keyboard test logic didn't pass"; exit 1; }
+          ! grep -E "smoke: [a-z]+ fail" smoke/app.log || { echo "::error::A test failed"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

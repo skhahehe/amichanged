@@ -2,10 +2,14 @@
 
 pub mod db;
 pub mod decoder;
+pub mod display;
 pub mod forensics;
 pub mod iokit;
+pub mod machine;
 pub mod models;
+pub mod stress;
 pub mod sysctl_info;
+pub mod touchid;
 
 use models::*;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -141,15 +145,64 @@ fn catalog_info() -> (std::collections::BTreeMap<String, String>, std::collectio
 
 /// Writes the snapshot JSON into ~/Downloads and returns the path.
 #[tauri::command]
-fn export_snapshot() -> Result<String, String> {
+fn export_snapshot(tests: Option<serde_json::Value>) -> Result<String, String> {
     trace_ipc("export_snapshot");
     let s = take_snapshot();
     let home = std::env::var("HOME").map_err(|e| e.to_string())?;
     let hw = s.system.hw_model.clone().unwrap_or_else(|| "Mac".into()).replace(',', "_");
     let path = std::path::Path::new(&home).join("Downloads").join(format!("AmIChanged-{hw}-{}.json", s.taken_at_unix));
-    let json = serde_json::to_string_pretty(&s).map_err(|e| e.to_string())?;
+    let mut v = serde_json::to_value(&s).map_err(|e| e.to_string())?;
+    if let Some(t) = tests {
+        v["mac_tests"] = t;
+    }
+    let json = serde_json::to_string_pretty(&v).map_err(|e| e.to_string())?;
     std::fs::write(&path, json).map_err(|e| format!("Couldn't write {}: {e}", path.display()))?;
     Ok(path.display().to_string())
+}
+
+#[derive(serde::Serialize)]
+struct MachineReport {
+    facts: machine::Facts,
+    checks: Vec<machine::SpecCheck>,
+    touch_id: touchid::TouchId,
+    cooling: iokit::Cooling,
+}
+
+/// Hardware facts and their match against the catalog. Shows no prompts.
+#[tauri::command]
+fn machine_check() -> MachineReport {
+    trace_ipc("machine_check");
+    let facts = machine::facts();
+    let model = sysctl_info::string("hw.model").and_then(|m| db::find(&m));
+    let checks = machine::spec_checks(&facts, model);
+    MachineReport { facts, checks, touch_id: touchid::status(), cooling: iokit::cooling() }
+}
+
+/// Runs on a worker thread so the window stays responsive.
+#[tauri::command]
+async fn cpu_stress(seconds: u32) -> stress::CpuResult {
+    trace_ipc("cpu_stress");
+    let threads = sysctl_info::int("hw.logicalcpu").unwrap_or(1).max(1) as usize;
+    tauri::async_runtime::spawn_blocking(move || stress::run(seconds.clamp(5, 900), threads)).await.expect("stress thread")
+}
+
+/// CI only (AMI_SMOKE=1): the window runs its automatic tests and logs results here.
+#[tauri::command]
+fn smoke_mode() -> bool {
+    std::env::var_os("AMI_SMOKE").is_some()
+}
+
+#[tauri::command]
+fn smoke_log(line: String) {
+    if smoke_mode() {
+        eprintln!("smoke: {line}");
+    }
+}
+
+#[tauri::command]
+async fn touch_id_test() -> touchid::TouchId {
+    trace_ipc("touch_id_test");
+    tauri::async_runtime::spawn_blocking(touchid::test).await.expect("touch id thread")
 }
 
 /// Native print panel (WKWebView ignores window.print()); "Save as PDF" lives there.
@@ -169,7 +222,12 @@ pub fn run() {
             get_model,
             catalog_info,
             export_snapshot,
-            print_report
+            print_report,
+            machine_check,
+            cpu_stress,
+            touch_id_test,
+            smoke_mode,
+            smoke_log
         ])
         .run(tauri::generate_context!())
         .expect("error while running Am I Changed?");
@@ -194,5 +252,15 @@ mod tests {
         assert!(s.system.hw_model.is_some());
         assert!(s.ssd.smart.is_some(), "SMART: {:?}", s.ssd.smart_error);
         assert!(serde_json::to_string(&s).is_ok());
+    }
+
+    #[test]
+    fn live_machine_check() {
+        let r = super::machine_check();
+        eprintln!("{}", serde_json::to_string_pretty(&r).unwrap());
+        assert!(r.facts.physical_cores.is_some() && r.facts.logical_cores.is_some());
+        if !crate::no_real_hardware() {
+            assert!(r.facts.ssd_gb.is_some() && r.facts.display_px.is_some(), "{:?}", r.facts);
+        }
     }
 }

@@ -96,6 +96,21 @@ Verdict rules that the spec made decisive but that have innocent explanations ar
 
 Sandbox: `Entitlements.plist` turns the App Sandbox on. It also grants `network.client`, only because WebKit on macOS 26 will not start without it (the window stays blank); the app has no network client code, the page's CSP allows only the app's own files, and there is no `network.server`. Tested on a signed build: SMART needs the `AppleNVMeSMARTUserClient` exception and SMC needs `AppleSMCClient`. Without them both reads come back empty.
 
+### Test this Mac
+
+A tab of hardware tests. Each runs only when started; results stay in memory and go into Copy Summary, Export JSON (`mac_tests`) and Print.
+
+| Test | How | Judged by |
+|---|---|---|
+| Specs vs database | CPU cores (sysctl), memory, internal SSD size (IOMedia), native screen resolution (CoreGraphics), GPU cores (AGXAccelerator) against the numbers in Apple's spec text for this model | the app: fails on a value Apple never sold for the model |
+| CPU stress | every logical core runs a fixed integer/float work unit; each answer is checked against one worked out first; per-second scores, CPU temperature and fans from the SMC (`stress.rs`) | the app: any wrong answer or stalled thread fails; >40% slowdown or ≥100 °C warns |
+| GPU stress | WebGL 2 integer shader over 1024² pixels for 30 s, spot-checked against the same maths on the CPU. Low-power GPU only: on dual-GPU Macs the discrete AMD GPU is never woken (and `NSSupportsAutomaticGraphicsSwitching` keeps the whole app off it), since a failing one can crash the Mac | the app |
+| Screen, speakers, microphone, camera | full-screen colours; left/right tones and a sweep; 3 s recording played back; live preview | the person, with Pass/Fail buttons |
+| Keyboard, trackpad | every key by its physical code; whole-surface coverage, click, right-click, scroll, Force Click | the app |
+| Touch ID | LocalAuthentication: sensor and enrolment status, then an optional finger test | the app (needs a fingerprint set up) |
+
+Scores are the app's own points (`BENCH_VERSION`), not Geekbench, and there are no reference runs per model yet, so they compare Macs tested with this app rather than rank one against its model. Camera and microphone need `device.camera` / `device.audio-input` entitlements and the usage strings in `src-tauri/Info.plist`; macOS still asks the user first.
+
 ## Releases
 
 `.github/workflows/release.yml` runs every test on each push and pull request (macOS runner; tests that read real battery/SSD/SMC hardware skip themselves on CI VMs). Pushing a version tag also builds and publishes a release:

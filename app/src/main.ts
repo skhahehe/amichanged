@@ -1,6 +1,9 @@
 // Am I Changed? UI. Talks only to the local Rust core through Tauri IPC.
 // Every string that comes from the catalog or the hardware goes through esc().
 
+import { $, DASH, esc, invoke, num, toast } from "./util.js";
+import { initTests, testsJson, testsText } from "./tests.js";
+
 type Level = "green" | "amber" | "red" | "grey";
 type Severity = "info" | "ok" | "warning" | "changed" | "tamper";
 
@@ -73,24 +76,9 @@ interface CatalogRow {
   design_wh: number | null; design_mah: number | null; battery_part: string | null; parts_count: number;
 }
 
-declare global {
-  interface Window { __TAURI__: { core: { invoke<T>(cmd: string, args?: Record<string, unknown>): Promise<T> } } }
-}
-
-const invoke = <T>(cmd: string, args?: Record<string, unknown>): Promise<T> => window.__TAURI__.core.invoke<T>(cmd, args);
-
 // ---------- helpers ----------
 
-const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
-
-function esc(v: unknown): string {
-  return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-}
-
-const DASH = "—";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const num = (v: number | null | undefined, digits = 0): string =>
-  v == null || !isFinite(v) ? DASH : v.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 /** Number with unit, or a bare dash when missing. */
 const unit = (v: number | null | undefined, u: string, digits = 0): string => (v == null || !isFinite(v) ? DASH : `${num(v, digits)} ${u}`);
 const ymText = (ym: number | null): string => {
@@ -126,15 +114,6 @@ const longText = (v: string | null): string => (v ? esc(v.replace(/ \|\| /g, "\n
 
 function kv(rows: [string, string][]): string {
   return `<dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
-}
-
-let toastTimer = 0;
-function toast(msg: string): void {
-  const t = $("toast");
-  t.textContent = msg;
-  t.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => (t.hidden = true), 4000);
 }
 
 // ---------- verdict & pills ----------
@@ -458,7 +437,7 @@ async function refresh(): Promise<void> {
 }
 
 async function copySummary(): Promise<void> {
-  const text = await invoke<string>("diagnostic_summary");
+  const text = (await invoke<string>("diagnostic_summary")) + testsText();
   try {
     await navigator.clipboard.writeText(text);
   } catch {
@@ -474,6 +453,7 @@ async function copySummary(): Promise<void> {
 }
 
 async function init(): Promise<void> {
+  initTests();
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   for (const t of tabs) {
     t.addEventListener("click", () => selectTab(t.id));
@@ -493,7 +473,7 @@ async function init(): Promise<void> {
   $("act-refresh").addEventListener("click", refresh);
   $("act-copy").addEventListener("click", () => copySummary().catch((e) => toast(`Copy failed: ${e}`)));
   $("act-export").addEventListener("click", () =>
-    invoke<string>("export_snapshot").then((p) => toast(`Saved ${p}`)).catch((e) => toast(`Export failed: ${e}`)),
+    invoke<string>("export_snapshot", { tests: testsJson() }).then((p) => toast(`Saved ${p}`)).catch((e) => toast(`Export failed: ${e}`)),
   );
   $("act-print").addEventListener("click", () => invoke("print_report").catch(() => window.print()));
 

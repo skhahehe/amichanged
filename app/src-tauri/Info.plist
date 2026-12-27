@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Merged into the bundle's Info.plist by Tauri. Shown in macOS's permission prompts. -->
+	<key>NSCameraUsageDescription</key>
+	<string>The camera test shows a live preview so you can check the camera works. Nothing is recorded.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The microphone test records 3 seconds into memory and plays it back. Nothing is saved.</string>
+	<!-- Stay on the built-in GPU on dual-GPU Intel MacBook Pros: never wake the discrete
+	     AMD GPU, which is a common failure point on these models and can crash the Mac. -->
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+</dict>
+</plist>

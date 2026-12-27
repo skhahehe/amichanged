@@ -11,6 +11,12 @@
 	     There is no network.server entitlement, so nothing can connect in. -->
 	<key>com.apple.security.network.client</key>
 	<true/>
+	<!-- "Test this Mac": live camera preview and a 3-second microphone check, kept in
+	     memory only. macOS still asks the user before either is used. -->
+	<key>com.apple.security.device.camera</key>
+	<true/>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
 	<!-- Export JSON snapshot / report into ~/Downloads. -->
 	<key>com.apple.security.files.downloads.read-write</key>
 	<true/>

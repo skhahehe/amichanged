@@ -503,13 +503,15 @@ pub fn smc_decode(kind: &[u8; 4], b: &[u8]) -> Option<f64> {
     match kind {
         b"sp78" if b.len() >= 2 => Some(i16::from_be_bytes([b[0], b[1]]) as f64 / 256.0),
         b"flt " if b.len() >= 4 => Some(f32::from_le_bytes(b[..4].try_into().ok()?) as f64),
+        b"fpe2" if b.len() >= 2 => Some(u16::from_be_bytes([b[0], b[1]]) as f64 / 4.0),
+        b"ui8 " if !b.is_empty() => Some(b[0] as f64),
         _ => None,
     }
 }
 
-/// Battery thermistor readings in °C, in key order; empty when the SMC is unreachable.
-pub fn read_smc_battery_temps() -> Vec<f64> {
-    let mut out = vec![];
+/// Read SMC keys; None for keys this Mac lacks. All None when the SMC is unreachable.
+pub fn smc_read(keys: &[&[u8; 4]]) -> Vec<Option<f64>> {
+    let mut out = vec![None; keys.len()];
     // SAFETY: plain IOKit user-client calls with a fixed-size, C-layout struct.
     unsafe {
         let svc = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching(c"AppleSMC".as_ptr()) as CFDictionaryRef);
@@ -530,22 +532,92 @@ pub fn read_smc_battery_temps() -> Vec<f64> {
             );
             (kr == KERN_SUCCESS && o.result == 0).then_some(o)
         };
-        for key in [b"TB0T", b"TB1T", b"TB2T", b"TB3T"] {
-            let mut i = SmcKeyData { key: u32::from_be_bytes(*key), data8: SMC_CMD_READ_KEYINFO, ..Default::default() };
+        for (slot, key) in out.iter_mut().zip(keys) {
+            let mut i = SmcKeyData { key: u32::from_be_bytes(**key), data8: SMC_CMD_READ_KEYINFO, ..Default::default() };
             let Some(info) = call(&i) else { continue };
             i.info.data_size = info.info.data_size;
             i.data8 = SMC_CMD_READ_BYTES;
             let Some(v) = call(&i) else { continue };
             let size = (info.info.data_size as usize).min(32);
-            if let Some(t) = smc_decode(&info.info.data_type.to_be_bytes(), &v.bytes[..size]) {
-                if (-20.0..=100.0).contains(&t) {
-                    out.push(t);
-                }
-            }
+            *slot = smc_decode(&info.info.data_type.to_be_bytes(), &v.bytes[..size]);
         }
         IOServiceClose(conn);
     }
     out
+}
+
+/// Battery thermistor readings in °C, in key order; empty when the SMC is unreachable.
+pub fn read_smc_battery_temps() -> Vec<f64> {
+    smc_read(&[b"TB0T", b"TB1T", b"TB2T", b"TB3T"]).into_iter().flatten().filter(|t| (-20.0..=100.0).contains(t)).collect()
+}
+
+#[derive(Debug, Default, serde::Serialize)]
+pub struct Cooling {
+    pub fans_rpm: Vec<f64>,
+    /// Hottest CPU die sensor we could read, °C.
+    pub cpu_temp_c: Option<f64>,
+}
+
+/// Fan speeds and CPU temperature. Intel uses TC0x keys, Apple silicon Tp0x keys.
+pub fn cooling() -> Cooling {
+    const CPU: [&[u8; 4]; 16] = [
+        b"TC0P", b"TC0D", b"TC0E", b"TC0F", b"Tp01", b"Tp05", b"Tp09", b"Tp0D", b"Tp0H", b"Tp0L", b"Tp0P", b"Tp0T", b"Tp0X",
+        b"Tp0b", b"Tp0f", b"Tp0j",
+    ];
+    let n = smc_read(&[b"FNum"])[0].unwrap_or(0.0).clamp(0.0, 4.0) as usize;
+    let fan_keys: Vec<[u8; 4]> = (0..n).map(|i| [b'F', b'0' + i as u8, b'A', b'c']).collect();
+    Cooling {
+        fans_rpm: smc_read(&fan_keys.iter().collect::<Vec<_>>()).into_iter().flatten().collect(),
+        cpu_temp_c: smc_read(&CPU).into_iter().flatten().filter(|t| (5.0..=125.0).contains(t)).reduce(f64::max),
+    }
+}
+
+// ---------- "Test this Mac" facts ----------
+
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct Gpu {
+    pub name: Option<String>,
+    /// Apple silicon publishes its GPU core count; Intel/AMD GPUs don't.
+    pub cores: Option<i64>,
+}
+
+pub fn gpus() -> Vec<Gpu> {
+    let mut out = vec![];
+    for (class, apple) in [("AGXAccelerator", true), ("IOPCIDevice", false)] {
+        let objs = services(class);
+        for p in objs.iter().filter_map(|&o| properties(o)) {
+            if apple || p.get("IOName").and_then(Cf::str).as_deref() == Some("display") {
+                out.push(Gpu { name: p.get("model").and_then(Cf::str), cores: p.get("gpu-core-count").and_then(Cf::i64) });
+            }
+        }
+        release_all(objs);
+    }
+    out
+}
+
+pub fn any_service(classes: &[&str]) -> bool {
+    classes.iter().any(|c| {
+        let objs = services(c);
+        let found = !objs.is_empty();
+        release_all(objs);
+        found
+    })
+}
+
+/// Size in bytes of the largest fixed, whole disk: the internal SSD on a laptop.
+pub fn internal_disk_bytes() -> Option<u64> {
+    let objs = services("IOMedia");
+    let size = objs
+        .iter()
+        .filter_map(|&o| properties(o))
+        .filter(|p| {
+            let flag = |k| p.get(k).and_then(Cf::bool);
+            flag("Whole") == Some(true) && flag("Removable") != Some(true) && flag("Ejectable") != Some(true)
+        })
+        .filter_map(|p| p.get("Size").and_then(Cf::i64))
+        .max();
+    release_all(objs);
+    size.map(|s| s as u64)
 }
 
 #[cfg(test)]
@@ -598,7 +670,9 @@ mod tests {
         assert_eq!(smc_decode(b"sp78", &[0x1b, 0x00]), Some(27.0));
         assert_eq!(smc_decode(b"sp78", &[0x19, 0xcc]), Some(25.796875));
         assert_eq!(smc_decode(b"flt ", &31.5f32.to_le_bytes()), Some(31.5));
-        assert_eq!(smc_decode(b"ui8 ", &[1]), None);
+        assert_eq!(smc_decode(b"ui8 ", &[2]), Some(2.0));
+        assert_eq!(smc_decode(b"fpe2", &[0x1f, 0x40]), Some(2000.0));
+        assert_eq!(smc_decode(b"ui16", &[1, 2]), None);
     }
 
     #[test]

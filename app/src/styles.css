@@ -232,7 +232,34 @@ footer { font-size: 11px; text-align: center; }
 }
 
 /* ---------- print / PDF report ---------- */
+/* ---------- Test this Mac ---------- */
+.results td:nth-child(2) { white-space: nowrap; }
+.results a.jump { color: var(--accent); text-decoration: none; }
+.tests { display: grid; gap: 12px; margin-top: 14px; }
+.test { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--card-solid); }
+.test h3 { margin: 0; font-size: 14px; }
+.test .controls { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.test .controls > div { flex-basis: 100%; }
+button.pass { color: var(--green); }
+button.fail { color: var(--red); }
+.spark { width: 100%; height: 62px; margin-top: 8px; }
+.spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.kbd { display: grid; gap: 4px; margin: 8px 0; }
+.kbd-row { display: flex; gap: 4px; }
+.key { flex: 1; min-width: 0; padding: 6px 2px; border-radius: 5px; background: var(--control); text-align: center; font-size: 11px; overflow: hidden; white-space: nowrap; }
+.key.k-Space { flex: 5; }
+.key.k-Backspace, .key.k-Tab, .key.k-CapsLock, .key.k-Enter, .key.k-ShiftLeft, .key.k-ShiftRight { flex: 1.6; }
+.key.optional { opacity: 0.55; border: 1px dashed var(--line); }
+.key.hit { background: var(--green); color: #fff; opacity: 1; }
+.pad { display: grid; grid-template-columns: repeat(24, 1fr); height: 260px; border-radius: var(--radius); overflow: hidden; background: var(--control); touch-action: none; }
+.pad i.hit { background: var(--green-bg); }
+#cam-video { width: 100%; max-width: 480px; border-radius: var(--radius); background: #000; display: block; margin-bottom: 8px; }
+#stage { position: fixed; inset: 0; z-index: 1000; cursor: none; }
+.stage-hint { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(128, 128, 128, 0.55); color: #fff; white-space: nowrap; animation: fade 3s forwards; }
+@keyframes fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
 @media print {
+  .no-print, #stage { display: none !important; }
   :root {
     --text: #000; --muted: #555; --line: #ccc; --card: #fff; --card-solid: #fff;
     --green: #146c2e; --amber: #8a4b00; --red: #a1150b; --grey: #444;

@@ -42,6 +42,7 @@
       <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
       <button role="tab" id="tab-cells" aria-controls="panel-cells" aria-selected="false">Cells &amp; BMS</button>
       <button role="tab" id="tab-ssd" aria-controls="panel-ssd" aria-selected="false">SSD</button>
+      <button role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">Test this Mac</button>
       <button role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false">Parts</button>
       <button role="tab" id="tab-catalog" aria-controls="panel-catalog" aria-selected="false">Catalog</button>
     </div>
@@ -49,6 +50,7 @@
     <section role="tabpanel" id="panel-overview" data-title="Overview & hardware match" aria-labelledby="tab-overview" class="panel"></section>
     <section role="tabpanel" id="panel-cells" data-title="Cells & BMS forensics" aria-labelledby="tab-cells" class="panel" hidden></section>
     <section role="tabpanel" id="panel-ssd" data-title="SSD cross-check" aria-labelledby="tab-ssd" class="panel" hidden></section>
+    <section role="tabpanel" id="panel-test" data-title="Test this Mac" aria-labelledby="tab-test" class="panel" hidden></section>
     <section role="tabpanel" id="panel-parts" data-title="Parts & service part numbers" aria-labelledby="tab-parts" class="panel" hidden>
       <div class="toolbar">
         <label>Model <select id="parts-model"></select></label>
@@ -69,6 +71,7 @@
   </main>
 
   <div id="toast" role="status" hidden></div>
+  <div id="stage" hidden></div>
   <script type="module" src="main.js"></script>
 </body>
 </html>
